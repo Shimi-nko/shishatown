@@ -1,5 +1,6 @@
 "use client";
 
+import type { MenuCategoryResource } from "@client/client.schemas";
 import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -12,18 +13,20 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from "@/components/ui/sheet";
-import { menu } from "@/data/menu";
 import { Link } from "@/i18n/navigation";
 
 const topNav = [
 	{ key: "about", href: "/#about" },
-	{ key: "gallery", href: "/#gallery" },
+	{ key: "gallery", href: "/gallery" },
 	{ key: "contact", href: "/#contact" },
 ] as const;
 
-export function MobileNav() {
+export type MobileNavProps = {
+	categories: Pick<MenuCategoryResource, "id" | "name">[];
+};
+
+export function MobileNav({ categories }: MobileNavProps) {
 	const t = useTranslations("Landing.nav");
-	const tMenu = useTranslations("Menu");
 	const [open, setOpen] = useState(false);
 	const close = () => setOpen(false);
 
@@ -60,14 +63,14 @@ export function MobileNav() {
 							{t("menu")}
 						</Link>
 						<div className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
-							{menu.map((category) => (
+							{categories.map((category) => (
 								<Link
 									key={category.id}
-									href={`/menu/${category.slug}`}
+									href={`/menu/${category.id}`}
 									onClick={close}
 									className="rounded-md px-3 py-2 text-base text-foreground/80 hover:bg-muted"
 								>
-									{tMenu(`categories.${category.id}.title`)}
+									{category.name}
 								</Link>
 							))}
 						</div>

@@ -1,9 +1,11 @@
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
+import { unstable_rethrow } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import logoImage from "@/assets/logo.png";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { MobileNav } from "@/components/mobile-nav";
+import { MobileNav, type MobileNavProps } from "@/components/mobile-nav";
 import { ModeToggle } from "@/components/mode-toggle";
 import {
 	DropdownMenu,
@@ -12,12 +14,12 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { menu } from "@/data/menu";
 import { Link } from "@/i18n/navigation";
+import { getMenu } from "@/lib/menu";
 
 const topNav = [
 	{ key: "about", href: "/#about" },
-	{ key: "gallery", href: "/#gallery" },
+	{ key: "gallery", href: "/gallery" },
 	{ key: "contact", href: "/#contact" },
 ] as const;
 
@@ -28,7 +30,7 @@ function Logo() {
 				src={logoImage}
 				alt="Shisha Town"
 				height={40}
-				priority
+				preload
 				placeholder="blur"
 				className="h-10 w-auto dark:invert"
 			/>
@@ -36,7 +38,7 @@ function Logo() {
 	);
 }
 
-function MenuDropdown() {
+function MenuDropdown({ categories }: MobileNavProps) {
 	const t = useTranslations("Landing.nav");
 	const tMenu = useTranslations("Menu");
 	return (
@@ -57,14 +59,10 @@ function MenuDropdown() {
 					render={<Link href="/menu">{tMenu("pageTitle")}</Link>}
 				/>
 				<DropdownMenuSeparator />
-				{menu.map((category) => (
+				{categories.map((category) => (
 					<DropdownMenuItem
 						key={category.id}
-						render={
-							<Link href={`/menu/${category.slug}`}>
-								{tMenu(`categories.${category.id}.title`)}
-							</Link>
-						}
+						render={<Link href={`/menu/${category.id}`}>{category.name}</Link>}
 					/>
 				))}
 			</DropdownMenuContent>
@@ -72,8 +70,17 @@ function MenuDropdown() {
 	);
 }
 
-export function SiteHeader() {
-	const t = useTranslations("Landing.nav");
+export async function SiteHeader() {
+	const locale = await getLocale();
+	const [t, menu] = await Promise.all([
+		getTranslations("Landing.nav"),
+		getMenu(locale).catch((error) => {
+			unstable_rethrow(error);
+			console.error("Failed to load menu navigation", error);
+			return [];
+		}),
+	]);
+	const categories = menu.map(({ id, name }) => ({ id, name }));
 	return (
 		<header className="sticky top-0 z-40 border-b border-border/40 bg-background/70 backdrop-blur supports-backdrop-filter:bg-background/60">
 			<div className="flex items-center justify-between px-6 py-4 md:px-16 md:py-6">
@@ -82,7 +89,7 @@ export function SiteHeader() {
 					<Link href="/#about" className="hover:underline">
 						{t("about")}
 					</Link>
-					<MenuDropdown />
+					<MenuDropdown categories={categories} />
 					{topNav
 						.filter((n) => n.key !== "about")
 						.map(({ key, href }) => (
@@ -93,7 +100,7 @@ export function SiteHeader() {
 					<LanguageSwitcher />
 					<ModeToggle />
 				</nav>
-				<MobileNav />
+				<MobileNav categories={categories} />
 			</div>
 		</header>
 	);

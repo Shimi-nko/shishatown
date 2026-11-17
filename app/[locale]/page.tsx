@@ -9,8 +9,9 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import heroImage from "@/assets/main_background.jpg";
+import { OpeningHours } from "@/components/opening-hours";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
@@ -130,31 +131,22 @@ function Hero() {
 					placeholder="blur"
 					className="object-cover"
 					sizes="(min-width: 768px) 50vw, 100vw"
-					priority
+					preload
 				/>
 			</div>
 		</section>
 	);
 }
 
-function Hours() {
-	const t = useTranslations("Landing.hours");
+async function Hours() {
+	const t = await getTranslations("Landing.hours");
 	return (
 		<section className="px-6 md:px-16">
 			<div className="flex flex-col items-start gap-4 rounded-2xl bg-muted p-6 md:flex-row md:items-center md:justify-between md:p-8">
 				<span className="rounded-md bg-brand-accent px-3 py-1 text-base font-medium text-brand-accent-foreground">
 					{t("title")}
 				</span>
-				<div className="flex flex-col gap-2 text-base md:flex-row md:gap-10">
-					<span>
-						<strong>{t("weekdays")}: </strong>
-						{t("weekdaysTime")}
-					</span>
-					<span>
-						<strong>{t("sunday")}: </strong>
-						{t("sundayTime")}
-					</span>
-				</div>
+				<OpeningHours className="flex flex-col gap-2 text-base md:flex-row md:flex-wrap md:gap-x-10" />
 			</div>
 		</section>
 	);

@@ -7,6 +7,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { routing } from "@/i18n/routing";
+import { getOpeningHours } from "@/lib/opening-hours";
+import { getSocialLinks } from "@/lib/social-links";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -65,7 +67,21 @@ export async function generateMetadata({
 	};
 }
 
-function LocalBusinessJsonLd() {
+const daysOfWeek = [
+	"Monday",
+	"Tuesday",
+	"Wednesday",
+	"Thursday",
+	"Friday",
+	"Saturday",
+	"Sunday",
+];
+
+async function LocalBusinessJsonLd({ locale }: { locale: string }) {
+	const [openingHours, socialLinks] = await Promise.all([
+		getOpeningHours(locale),
+		getSocialLinks(locale),
+	]);
 	const data = {
 		"@context": "https://schema.org",
 		"@type": "BarOrPub",
@@ -73,6 +89,7 @@ function LocalBusinessJsonLd() {
 		url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 		telephone: "+421948455534",
 		email: "info@shishatown.sk",
+		sameAs: socialLinks.length ? socialLinks.map(({ url }) => url) : undefined,
 		address: {
 			"@type": "PostalAddress",
 			streetAddress: "Mickiewiczova 5",
@@ -80,33 +97,21 @@ function LocalBusinessJsonLd() {
 			addressLocality: "Bratislava",
 			addressCountry: "SK",
 		},
-		openingHoursSpecification: [
-			{
-				"@type": "OpeningHoursSpecification",
-				dayOfWeek: [
-					"Monday",
-					"Tuesday",
-					"Wednesday",
-					"Thursday",
-					"Friday",
-					"Saturday",
-				],
-				opens: "15:00",
-				closes: "23:00",
-			},
-			{
-				"@type": "OpeningHoursSpecification",
-				dayOfWeek: "Sunday",
-				opens: "17:00",
-				closes: "23:00",
-			},
-		],
+		openingHoursSpecification: openingHours.length
+			? openingHours.map(({ day, is_closed, opens_at, closes_at }) => ({
+					"@type": "OpeningHoursSpecification",
+					dayOfWeek: daysOfWeek[day - 1],
+					opens: is_closed ? "00:00" : opens_at,
+					closes: is_closed ? "00:00" : closes_at,
+				}))
+			: undefined,
 	};
 	return (
 		<script
 			type="application/ld+json"
-			// biome-ignore lint/security/noDangerouslySetInnerHtml: schema.org payload
-			dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+			dangerouslySetInnerHTML={{
+				__html: JSON.stringify(data).replace(/</g, "\\u003c"),
+			}}
 		/>
 	);
 }
@@ -150,7 +155,7 @@ export default async function RootLayout({
 							{children}
 						</main>
 						<SiteFooter />
-						<LocalBusinessJsonLd />
+						<LocalBusinessJsonLd locale={locale} />
 					</NextIntlClientProvider>
 				</ThemeProvider>
 			</body>

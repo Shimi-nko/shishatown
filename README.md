@@ -35,16 +35,44 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-## Menu updates (CSV workflow)
+## API client
 
-The menu lives in a Google Sheet the owner edits. `src/data/menu.ts` is GENERATED — never edit it by hand.
+Run `bun run api:generate` after updating `openapi.json`. Orval generates fetch
+functions in `src/client/client.ts` and types in `src/client/client.schemas.ts`.
+The API URL comes from the spec's `servers` field.
 
-1. Owner edits the sheet (prices, new rows). Columns: `category,subcategory,item_id,price,price_s,price_l,addon,note`. Either `price` or both `price_s`+`price_l`. Any value in `addon` marks an addon row. `note` is a free-text hint, ignored by the importer. Column order doesn't matter (header-keyed parsing).
-2. Download as CSV to `menu/menu.csv`.
-3. `bun run menu:import` — regenerates `src/data/menu.ts`, prints added/removed/price-changed items and missing translations.
-4. Add missing translations to `messages/{sk,en,de,ru,uk}.json` under `Menu.categories.<category>.items.<item_id>.name` (the report lists exactly which).
-5. Test locally (`bun run dev`), then commit and deploy.
+```ts
+import { menuIndex } from "@client/client";
+import type { MenuCategoryResource } from "@client/client.schemas";
 
-`bun run menu:export` regenerates `menu/menu.csv` from the current `menu.ts` (used to seed the sheet; useful if code and sheet drift).
+const response = await menuIndex(undefined, {
+  headers: { "Accept-Language": "en" },
+});
+if (response.status !== 200) throw new Error("Failed to load menu");
+const categories: MenuCategoryResource[] = response.data.data;
+```
 
-Addons are scoped to their subcategory (rendered as "+" rows under the group). Item-specific addons (e.g. honey for tea) live in that item's own subcategory. New categories need a slug mapping in `scripts/menu-csv.ts` (`CATEGORY_SLUGS`), otherwise the slug falls back to the category id.
+Functions return `{ data, status, headers }`. Check `status` for HTTP errors.
+Request options accept native fetch settings. For authenticated endpoints, set
+the `Authorization` header to `Bearer <token>`.
+Run `bun test scripts/api-client.test.ts` to check the client without API calls.
+
+## Menu updates
+
+Edit menu categories, items, prices, and translations in the ShishaTown admin.
+The website fetches the localized menu on the server and sends the selected
+locale in the `Accept-Language` request header.
+Menu, gallery, opening hours, and social links use a 300-second Next.js
+revalidation interval, matching the
+API's `Cache-Control: public, max-age=300`. Request headers keep each locale's
+cached response separate. Next.js can serve stale data while revalidating and
+does not automatically send conditional ETag requests.
+Prices use the API's decimal text and a fixed `€` sign.
+Opening hours on the homepage, footer, and structured data come from the API.
+Days use ISO numbering (1 = Monday, 7 = Sunday); missing days are unknown,
+and only `is_closed: true` marks a closed day.
+Social profiles in the footer and structured data use the API's active links
+in admin order, without fallback profile URLs.
+The standalone `/gallery` page shows standard shishas first, exclusive shishas
+second, and heat management systems after them. Photos use optimized Next.js
+images and open in a larger view on click.

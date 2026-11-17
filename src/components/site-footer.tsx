@@ -1,5 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { OpeningHours } from "@/components/opening-hours";
+import { getSocialLinks } from "@/lib/social-links";
 
 // lucide-react v1 removed brand icons — classic lucide glyphs inlined.
 function FacebookIcon({ className }: { className?: string }) {
@@ -40,9 +42,22 @@ function InstagramIcon({ className }: { className?: string }) {
 	);
 }
 
-export function SiteFooter() {
-	const t = useTranslations("Landing.footer");
-	const tHours = useTranslations("Landing.hours");
+const socialPlatforms = new Map<
+	string,
+	{ label: string; Icon?: typeof FacebookIcon }
+>([
+	["facebook", { label: "Facebook", Icon: FacebookIcon }],
+	["instagram", { label: "Instagram", Icon: InstagramIcon }],
+	["tiktok", { label: "TikTok" }],
+	["youtube", { label: "YouTube" }],
+]);
+
+export async function SiteFooter() {
+	const locale = await getLocale();
+	const [t, socials] = await Promise.all([
+		getTranslations({ locale, namespace: "Landing.footer" }),
+		getSocialLinks(locale),
+	]);
 	return (
 		<footer className="mt-16 px-6 md:px-16">
 			<div className="rounded-t-3xl bg-brand-ink p-8 text-white md:p-16">
@@ -88,38 +103,32 @@ export function SiteFooter() {
 							<span className="self-start rounded-md bg-brand-accent px-3 py-1 text-base font-medium text-brand-accent-foreground">
 								{t("hoursTitle")}
 							</span>
-							<ul className="flex flex-col gap-2 text-sm text-white/80">
-								<li>
-									{tHours("weekdays")}: {tHours("weekdaysTime")}
-								</li>
-								<li>
-									{tHours("sunday")}: {tHours("sundayTime")}
-								</li>
-							</ul>
+							<OpeningHours className="flex flex-col gap-2 text-sm text-white/80" />
 						</div>
 					</div>
 					<div className="flex flex-col gap-4 border-t border-white/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
 						<span className="text-sm text-white/60">{t("rights")}</span>
-						<div className="flex items-center gap-3">
-							<a
-								href="https://www.facebook.com/shishatownbratislava"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="Facebook"
-								className="grid size-9 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-brand-accent hover:bg-brand-accent hover:text-brand-accent-foreground"
-							>
-								<FacebookIcon className="size-4" />
-							</a>
-							<a
-								href="https://www.instagram.com/townshisha"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="Instagram"
-								className="grid size-9 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-brand-accent hover:bg-brand-accent hover:text-brand-accent-foreground"
-							>
-								<InstagramIcon className="size-4" />
-							</a>
-						</div>
+						{socials.length > 0 && (
+							<div className="flex flex-wrap items-center gap-3">
+								{socials.map(({ platform, url }) => {
+									const { label, Icon } = socialPlatforms.get(platform) ?? {
+										label: platform,
+									};
+									return (
+										<a
+											key={`${platform}:${url}`}
+											href={url}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={Icon ? label : undefined}
+											className={`grid min-h-9 place-items-center rounded-full border border-white/20 text-sm text-white/80 transition-colors hover:border-brand-accent hover:bg-brand-accent hover:text-brand-accent-foreground ${Icon ? "w-9" : "px-3"}`}
+										>
+											{Icon ? <Icon className="size-4" /> : label}
+										</a>
+									);
+								})}
+							</div>
+						)}
 					</div>
 				</div>
 			</div>

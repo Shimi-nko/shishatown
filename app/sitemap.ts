@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { menu } from "@/data/menu";
 import { routing } from "@/i18n/routing";
+import { getMenu } from "@/lib/menu";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -16,7 +16,13 @@ function entry(path: string): MetadataRoute.Sitemap[number] {
 	};
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-	const paths = ["/", "/menu", ...menu.map((c) => `/menu/${c.slug}`)];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+	const menu = await getMenu(routing.defaultLocale);
+	const paths = [
+		"/",
+		"/menu",
+		"/gallery",
+		...menu.map(({ id }) => `/menu/${id}`),
+	];
 	return paths.map(entry);
 }

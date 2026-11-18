@@ -40,6 +40,8 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:bun /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:bun /app/.next/static ./.next/static
 
+RUN mkdir -p .next/cache/images && chown nextjs:bun .next/cache .next/cache/images
+
 USER nextjs
 
 EXPOSE 3000

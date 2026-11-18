@@ -9,7 +9,7 @@ export function MenuCategoryContent({
 	return (
 		<div className="flex flex-col gap-6">
 			{!!category.items?.length && (
-				<ul className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 text-card-foreground">
+				<ul role="list" className="space-y-4">
 					{category.items.map((item) => (
 						<MenuItemRow key={item.id} item={item} />
 					))}
@@ -17,7 +17,7 @@ export function MenuCategoryContent({
 			)}
 			{category.children?.map((child) => (
 				<div key={child.id} className="flex flex-col gap-2">
-					<h3 className="text-sm font-semibold uppercase tracking-widest text-foreground/50">
+					<h3 className="text-sm font-semibold text-muted-foreground">
 						{child.name}
 					</h3>
 					<MenuCategoryContent category={child} />

@@ -1,266 +1,272 @@
-import {
-	Armchair,
-	BadgeCheck,
-	CalendarCheck,
-	FlaskConical,
-	Headphones,
-	Home as HomeIcon,
-	Star,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import heroImage from "@/assets/main_background.jpg";
-import { OpeningHours } from "@/components/opening-hours";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { unstable_rethrow } from "next/navigation";
+import { connection } from "next/server";
+import { getTranslations } from "next-intl/server";
+import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { getDailyMenu } from "@/lib/daily-menu";
+import { getGallery } from "@/lib/gallery";
+import { directionsUrl } from "@/lib/location";
+import { getMenuWithSlugs } from "@/lib/menu";
+import { getPageMetadata } from "@/lib/metadata";
+import { shishaTierByMenuItemId } from "@/lib/shisha-tiers";
+import { cn } from "@/lib/utils";
 
 type Props = {
 	params: Promise<{ locale: string }>;
 };
 
-const services = [
-	{ key: "house", icon: HomeIcon, tone: "card" },
-	{ key: "premium", icon: Star, tone: "accent" },
-	{ key: "experimental", icon: FlaskConical, tone: "card" },
-] as const;
+export async function generateMetadata({ params }: Props) {
+	return getPageMetadata("/", (await params).locale);
+}
 
-const features = [
-	{ key: "quality", icon: BadgeCheck },
-	{ key: "vibe", icon: Headphones },
-	{ key: "limited", icon: Armchair },
-	{ key: "reservation", icon: CalendarCheck },
-] as const;
+const homeColumns =
+	"md:grid-cols-[minmax(0,1fr)_minmax(14rem,38%)] md:gap-x-10 lg:grid-cols-2 lg:gap-x-12";
+const photoColumn = "md:w-full md:max-w-76 md:justify-self-center";
 
 export default async function Home({ params }: Props) {
+	await connection();
 	const { locale } = await params;
-	setRequestLocale(locale);
+	const [t, gallery, dailyMenu, menu] = await Promise.all([
+		getTranslations({ locale, namespace: "Landing" }),
+		getGallery(locale).catch((error: unknown) => {
+			unstable_rethrow(error);
+			console.error("Failed to load homepage equipment photo", error);
+			return null;
+		}),
+		getDailyMenu(locale).catch((error: unknown) => {
+			unstable_rethrow(error);
+			console.error("Failed to load homepage daily menu", error);
+			return undefined;
+		}),
+		getMenuWithSlugs(locale).catch((error: unknown) => {
+			unstable_rethrow(error);
+			console.error("Failed to load homepage shisha prices", error);
+			return [];
+		}),
+	]);
+	const exclusiveModels =
+		gallery?.shishas.filter(
+			(model) =>
+				model?.type === "exclusive" &&
+				model.image_url &&
+				typeof model.name === "string" &&
+				model.name.trim(),
+		) ?? [];
+	const model =
+		exclusiveModels[Math.floor(Math.random() * exclusiveModels.length)];
+	const shishaCategory = menu.find(({ items }) =>
+		items?.some(({ id }) => shishaTierByMenuItemId[id]),
+	);
+	const offers = (["standard", "exclusive"] as const)
+		.map((tier) => ({
+			tier,
+			hasModels: gallery?.shishas.some(({ type }) => type === tier),
+			price: shishaCategory?.items?.find(
+				({ id }) => shishaTierByMenuItemId[id] === tier,
+			)?.price,
+		}))
+		.filter(({ hasModels, price }) => hasModels || price);
 
 	return (
 		<>
-			<Hero />
-			<Hours />
-			<Services />
-			<Contact />
-		</>
-	);
-}
-
-const MAPS_QUERY = encodeURIComponent(
-	"Shisha Town, Mickiewiczova 5, 811 07 Bratislava",
-);
-
-function Contact() {
-	const t = useTranslations("Landing.footer");
-	return (
-		<section
-			id="contact"
-			className="flex scroll-mt-(--header-height) flex-col gap-6 px-6 py-8 md:px-16 md:py-12"
-		>
-			<header className="flex flex-col items-start gap-3">
-				<h2 className="text-3xl font-medium tracking-tight md:text-4xl">
-					{t("contactTitle")}
-				</h2>
-				<a
-					href={`https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`}
-					target="_blank"
-					rel="noopener noreferrer"
-					className="text-base text-foreground/80 hover:text-foreground hover:underline"
-				>
-					{t("address")}
-				</a>
-			</header>
-			<div className="overflow-hidden rounded-2xl border border-border">
-				<iframe
-					title="Google Maps — Shisha Town"
-					src={`https://www.google.com/maps?q=${MAPS_QUERY}&output=embed&z=17`}
-					className="h-80 w-full md:h-105"
-					style={{ border: 0 }}
-					loading="lazy"
-					allowFullScreen
-					referrerPolicy="no-referrer-when-downgrade"
-				/>
-			</div>
-		</section>
-	);
-}
-
-function Hero() {
-	const t = useTranslations("Landing.hero");
-	return (
-		<section className="grid items-center gap-10 px-6 py-6 md:grid-cols-2 md:px-16 md:py-10">
-			<div className="flex flex-col gap-8">
-				<h1 className="text-4xl font-medium leading-tight tracking-tight md:text-6xl">
-					{t("title")}
-				</h1>
-				<p className="text-xl text-foreground/90 md:text-2xl">
-					{t("subtitle")}
-				</p>
-				<p className="max-w-lg text-base text-foreground/70">
-					{t("description")}
-				</p>
-				<div className="flex flex-wrap gap-4">
-					<Button
-						className="rounded-xl bg-foreground px-8 py-7 text-base text-background hover:bg-foreground/90"
-						size="lg"
-						nativeButton={false}
-						render={
-							<a
-								href="tel:+421948455534"
-								aria-label={`${t("cta")} — +421 948 455 534`}
-							>
-								{t("cta")}
-							</a>
-						}
-					/>
-					<Button
-						variant="outline"
-						className="rounded-xl px-8 py-7 text-base"
-						size="lg"
-						nativeButton={false}
-						render={<Link href="/menu">{t("secondaryCta")}</Link>}
-					/>
-				</div>
-			</div>
-			<div className="relative aspect-square w-full overflow-hidden rounded-2xl">
-				<Image
-					src={heroImage}
-					alt="Shisha Town interior"
-					fill
-					placeholder="blur"
-					className="object-cover"
-					sizes="(min-width: 768px) 50vw, 100vw"
-					preload
-				/>
-			</div>
-		</section>
-	);
-}
-
-async function Hours() {
-	const t = await getTranslations("Landing.hours");
-	return (
-		<section className="px-6 md:px-16">
-			<div className="flex flex-col items-start gap-4 rounded-2xl bg-muted p-6 md:flex-row md:items-center md:justify-between md:p-8">
-				<span className="rounded-md bg-brand-accent px-3 py-1 text-base font-medium text-brand-accent-foreground">
-					{t("title")}
-				</span>
-				<OpeningHours className="flex flex-col gap-2 text-base md:flex-row md:flex-wrap md:gap-x-10" />
-			</div>
-		</section>
-	);
-}
-
-function Services() {
-	const t = useTranslations("Landing.services");
-
-	return (
-		<section
-			id="menu"
-			className="flex flex-col gap-12 px-6 py-8 md:px-16 md:py-12"
-		>
-			<header className="flex flex-col items-start gap-3">
-				<h2 className="text-3xl font-medium tracking-tight md:text-4xl">
-					{t("title")}
-				</h2>
-				<p className="max-w-xl text-base text-foreground/80">{t("subtitle")}</p>
-			</header>
-			<div className="grid gap-6 md:grid-cols-3">
-				{services.map(({ key, icon: Icon, tone }) => (
-					<ServiceCard key={key} k={key} Icon={Icon} tone={tone} />
-				))}
-			</div>
-			<Features />
-		</section>
-	);
-}
-
-function Features() {
-	const t = useTranslations("Landing.services.features");
-
-	return (
-		<div className="grid gap-4 md:grid-cols-4">
-			{features.map(({ key, icon: Icon }) => (
-				<div
-					key={key}
-					className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-card-foreground"
-				>
-					<div className="grid size-9 shrink-0 place-items-center rounded-md bg-brand-accent text-brand-accent-foreground">
-						<Icon className="size-4" />
+			<section
+				id="home-hero"
+				aria-labelledby="home-title"
+				className={cn(
+					"site-container grid items-center gap-6 pt-9 sm:gap-8 sm:pt-12 lg:pt-14",
+					model?.image_url && homeColumns,
+				)}
+			>
+				<div className="min-w-0">
+					<h1
+						id="home-title"
+						className="max-w-[20ch] text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-balance wrap-anywhere"
+					>
+						{t("hero.title")}
+					</h1>
+					<p
+						id="about"
+						className="mt-4 max-w-[52ch] scroll-mt-(--header-height) text-base text-pretty text-muted-foreground sm:text-lg"
+					>
+						{t("hero.description")}
+					</p>
+					<p
+						id="reservation-note"
+						className="mt-5 max-w-[52ch] text-sm font-medium text-pretty"
+					>
+						{t("hero.reservationNote")}
+					</p>
+					<div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5">
+						<a
+							href="tel:+421948455534"
+							aria-label={`${t("hero.cta")} — ${t("footer.phone")}`}
+							aria-describedby="reservation-note"
+							className={cn(
+								buttonVariants({ size: "lg" }),
+								"h-auto min-h-11 max-w-full bg-brand-accent px-4 py-2.5 text-brand-accent-foreground whitespace-normal [a]:hover:bg-brand-accent/90",
+							)}
+						>
+							{t("hero.cta")}
+						</a>
+						<a
+							href="#daily-flavours"
+							className="inline-flex min-h-11 items-center py-2 text-sm font-medium text-brand-accent underline decoration-current/45 underline-offset-4 hover:decoration-current"
+						>
+							{t("hero.secondaryCta")}
+						</a>
 					</div>
-					<div className="flex flex-col gap-0.5">
-						<span className="text-sm font-semibold uppercase tracking-wide">
-							{t(`${key}.title`)}
-						</span>
-						<span className="text-sm text-foreground/70">
-							{t(`${key}.description`)}
-						</span>
-					</div>
+					<a
+						href={directionsUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`${t("footer.directions")} · Google Maps`}
+						className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-medium underline decoration-current/45 underline-offset-4 hover:decoration-current"
+					>
+						{t("footer.directions")}
+						<ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+					</a>
 				</div>
-			))}
-		</div>
-	);
-}
-
-function ServiceCard({
-	k,
-	Icon,
-	tone,
-}: {
-	k: (typeof services)[number]["key"];
-	Icon: typeof HomeIcon;
-	tone: "card" | "accent";
-}) {
-	const t = useTranslations("Landing.services");
-
-	const list = t.raw(`items.${k}.list`) as string[];
-	const isAccent = tone === "accent";
-
-	return (
-		<Card
-			className={`rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md ${
-				isAccent
-					? "border-brand-accent/40 bg-brand-accent text-brand-accent-foreground"
-					: "border-border bg-card text-card-foreground"
-			}`}
-		>
-			<CardHeader className="p-0">
-				<div
-					className={`grid size-10 place-items-center rounded-md ${
-						isAccent
-							? "bg-background text-foreground"
-							: "bg-brand-accent text-brand-accent-foreground"
-					}`}
-				>
-					<Icon className="size-5" />
-				</div>
-				<CardTitle className="pt-3 text-lg font-semibold uppercase tracking-wide">
-					{t(`items.${k}.title`)}
-				</CardTitle>
-				<p
-					className={`pt-1 text-sm ${
-						isAccent ? "text-brand-accent-foreground/80" : "text-foreground/70"
-					}`}
-				>
-					{t(`items.${k}.description`)}
-				</p>
-			</CardHeader>
-			<CardContent className="p-0 pt-4">
-				<ul className="flex flex-col gap-1.5 text-sm">
-					{list.map((item) => (
-						<li key={item} className="flex items-center gap-2">
-							<span
-								className={`size-1.5 rounded-full ${
-									isAccent ? "bg-brand-accent-foreground" : "bg-foreground"
-								}`}
-								aria-hidden
+				{model?.image_url && (
+					<figure
+						className={cn("w-full max-w-56 justify-self-center", photoColumn)}
+					>
+						<div className="relative aspect-[5/8] overflow-hidden rounded-xl">
+							<Image
+								src={model.image_url}
+								alt=""
+								fill
+								sizes="(min-width: 48rem) 19rem, 14rem"
+								className="object-contain"
+								loading="eager"
+								fetchPriority="high"
 							/>
-							{item}
-						</li>
-					))}
-				</ul>
-			</CardContent>
-		</Card>
+						</div>
+						<figcaption className="mt-3 text-sm wrap-anywhere text-muted-foreground">
+							<span className="block font-medium text-foreground">
+								{model.name}
+							</span>
+							{t("hero.exclusiveHookah")}
+						</figcaption>
+					</figure>
+				)}
+			</section>
+
+			<section
+				id="daily-flavours"
+				aria-labelledby="daily-flavours-title"
+				className="site-container mt-12 scroll-mt-[calc(var(--header-height)+1.25rem)] sm:mt-16"
+			>
+				<div className="grid overflow-hidden rounded-xl bg-card text-card-foreground lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+					<header className="min-w-0 bg-brand-accent p-5 text-brand-accent-foreground sm:p-7 lg:p-8">
+						<h2
+							id="daily-flavours-title"
+							className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance wrap-anywhere sm:text-5xl"
+						>
+							{t("nav.dailyFlavours")}
+						</h2>
+						{dailyMenu && (
+							<time
+								dateTime={dailyMenu.date}
+								className="mt-3 block text-sm font-medium"
+							>
+								{new Intl.DateTimeFormat(locale, {
+									dateStyle: "long",
+									timeZone: "UTC",
+								}).format(new Date(dailyMenu.date))}
+							</time>
+						)}
+					</header>
+					<div className="min-w-0 px-5 py-4 sm:px-7 sm:py-6 lg:px-8">
+						{dailyMenu ? (
+							<>
+								{typeof dailyMenu.description === "string" &&
+									dailyMenu.description.trim() && (
+										<p className="mb-4 max-w-[70ch] text-pretty wrap-anywhere text-muted-foreground">
+											{dailyMenu.description}
+										</p>
+									)}
+								<ul role="list" className="grid gap-x-6 sm:grid-cols-2">
+									{dailyMenu.flavours.map(({ id, name, marketing_name }) => (
+										<li
+											key={id}
+											className="min-w-0 py-2.5 leading-snug font-medium wrap-anywhere sm:text-lg"
+										>
+											{(typeof marketing_name === "string" &&
+												marketing_name.trim()) ||
+												name}
+										</li>
+									))}
+								</ul>
+							</>
+						) : (
+							<p className="max-w-[52ch] text-pretty text-muted-foreground">
+								{t(
+									dailyMenu === null
+										? "dailyFlavours.empty"
+										: "dailyFlavours.unavailable",
+								)}
+							</p>
+						)}
+					</div>
+				</div>
+			</section>
+
+			{offers.length > 0 && (
+				<section
+					id="menu"
+					aria-labelledby="shisha-selection-title"
+					className="site-container mt-12 scroll-mt-[calc(var(--header-height)+1.25rem)] sm:mt-16"
+				>
+					<h2
+						id="shisha-selection-title"
+						className="text-3xl leading-tight font-semibold tracking-tight text-pretty sm:text-4xl"
+					>
+						{t("services.title")}
+					</h2>
+					<ul
+						role="list"
+						className="mt-4 grid max-w-3xl gap-x-10 gap-y-2 md:grid-cols-2"
+					>
+						{offers.map(({ tier, hasModels, price }) => (
+							<li
+								key={tier}
+								className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 py-1"
+							>
+								{hasModels ? (
+									<Link
+										href={`/gallery#${tier}`}
+										className="flex min-h-11 items-center gap-2 rounded-sm py-1 leading-snug font-semibold text-brand-accent underline decoration-current/45 underline-offset-4 hover:decoration-current"
+									>
+										<span className="wrap-anywhere">
+											{t(`gallery.${tier}`)}
+										</span>
+										<ArrowRight className="size-4 shrink-0" aria-hidden />
+									</Link>
+								) : (
+									<p className="py-2.5 leading-snug font-semibold wrap-anywhere">
+										{t(`gallery.${tier}`)}
+									</p>
+								)}
+								{price && (
+									<p className="leading-snug font-medium tabular-nums whitespace-nowrap">
+										{price} €
+									</p>
+								)}
+							</li>
+						))}
+					</ul>
+					{shishaCategory && (
+						<Link
+							href={`/menu#${encodeURIComponent(shishaCategory.slug)}`}
+							className="mt-2 inline-flex min-h-11 items-center rounded-sm py-2 text-sm font-medium underline decoration-current/45 underline-offset-4 hover:decoration-current"
+						>
+							{t("services.menuLink")}
+						</Link>
+					)}
+				</section>
+			)}
+		</>
 	);
 }

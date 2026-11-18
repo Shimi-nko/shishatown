@@ -1,117 +1,84 @@
 {
-  "A11y": {
-    "skipToContent": "Zum Inhalt springen"
-  },
-  "Languages": {
-    "sk": "Slowakisch",
-    "en": "Englisch",
-    "de": "Deutsch",
-    "ru": "Russisch",
-    "uk": "Ukrainisch"
-  },
-  "Metadata": {
-    "title": "Shisha Town Bratislava — Die beste Shisha in Bratislava",
-    "description": "Premium-Shishas, hochwertige Tabake und Underground-Atmosphäre im Herzen von Bratislava. Reserviere deinen Tisch.",
-    "keywords": "shisha, hookah, Bratislava, lounge, Tabak, Raucherlounge, Mickiewiczova",
-    "siteName": "Shisha Town Bratislava",
-    "ogLocale": "de_DE"
-  },
-  "Menu": {
-    "navigationLabel": "Kategorien der Speisekarte",
-    "pageTitle": "Preisliste",
-    "pageSubtitle": "Wähle deine Shisha, einen Snack und ein gutes Getränk.",
-    "empty": "Die Speisekarte ist derzeit nicht verfügbar."
-  },
-  "Landing": {
-    "nav": {
-      "about": "Über uns",
-      "menu": "Preisliste",
-      "gallery": "Galerie",
-      "contact": "Kontakt"
-    },
-    "hero": {
-      "title": "Shisha Town Bratislava",
-      "subtitle": "Die beste Shisha in Bratislava",
-      "description": "Wir sind ein junges Team, das aus einem Hobby eine Lounge gemacht hat. Hochwertige Tabaksorten, mehrere Shisha-Optionen, Getränke und Snacks — alles in entspannter, freundlicher Atmosphäre.",
-      "cta": "Jetzt reservieren",
-      "secondaryCta": "Menü ansehen"
-    },
-    "hours": {
-      "title": "Öffnungszeiten",
-      "closed": "Geschlossen",
-      "unavailable": "Die Öffnungszeiten sind derzeit nicht verfügbar."
-    },
-    "services": {
-      "title": "Unsere Shishas",
-      "subtitle": "Wir wählen aus verschiedenen Kategorien, Marken und Staff-Empfehlungen.",
-      "items": {
-        "house": {
-          "title": "Hausmischungen",
-          "description": "Unsere eigenen Mischungen, die du nirgends sonst findest.",
-          "list": [
-            "Mystery Flow",
-            "Dark Mind",
-            "Silent Smoke",
-            "After Hours"
-          ]
-        },
-        "premium": {
-          "title": "Premium-Session",
-          "description": "Ausgewählte Tabaksorten und Top-Mischungen für das volle Erlebnis.",
-          "list": [
-            "Black Label",
-            "Deep Session",
-            "Cloud Control",
-            "Smooth Operator"
-          ]
-        },
-        "experimental": {
-          "title": "Experimentell",
-          "description": "Limitierte Drops und Spezialmischungen. Frag nach Favoriten.",
-          "list": [
-            "Unknown Batch",
-            "Off Menu",
-            "Staff Only",
-            "Secret Mix"
-          ]
-        }
-      },
-      "features": {
-        "quality": {
-          "title": "Top-Qualität",
-          "description": "Solides Setup und Tabak."
-        },
-        "vibe": {
-          "title": "Underground-Vibe",
-          "description": "Nicht laut — authentisch."
-        },
-        "limited": {
-          "title": "Begrenzte Plätze",
-          "description": "Kleiner Spot — Reservierungen zählen."
-        },
-        "reservation": {
-          "title": "Reservierung",
-          "description": "Reserviere deinen Tisch im Voraus."
-        }
-      }
-    },
-    "gallery": {
-      "title": "Galerie",
-      "navigationLabel": "Galeriekategorien",
-      "standard": "Standard-Shishas",
-      "exclusive": "Exklusive Shishas",
-      "systems": "Hitzemanagementsysteme",
-      "openImage": "Foto von {name} vergrößern",
-      "closeImage": "Foto schließen",
-      "empty": "Die Galerie ist derzeit nicht verfügbar."
-    },
-    "footer": {
-      "contactTitle": "Kontakt",
-      "hoursTitle": "Öffnungszeiten",
-      "address": "Mickiewiczova 5, 811 07 Bratislava",
-      "phone": "+421 948 455 534",
-      "email": "info@shishatown.sk",
-      "rights": "© 2026 Shisha Town. Alle Rechte vorbehalten."
-    }
-  }
+	"A11y": {
+		"openNavigation": "Navigation öffnen",
+		"closeNavigation": "Navigation schließen",
+		"changeLanguage": "Sprache ändern",
+		"skipToContent": "Zum Inhalt springen"
+	},
+	"Languages": {
+		"sk": "Slowakisch",
+		"en": "Englisch",
+		"de": "Deutsch",
+		"ru": "Russisch",
+		"uk": "Ukrainisch"
+	},
+	"Metadata": {
+		"title": "Shisha Town Bratislava — Die beste Shisha in Bratislava",
+		"description": "Gemütliche Shisha-Bar im Zentrum von Bratislava mit täglich wechselnden Sorten. Reserviere für Freitag oder das Wochenende telefonisch.",
+		"keywords": "shisha, hookah, Bratislava, lounge, Tabak, Raucherlounge, Mickiewiczova",
+		"siteName": "Shisha Town Bratislava",
+		"ogLocale": "de_DE"
+	},
+	"Theme": {
+		"change": "Darstellung ändern",
+		"light": "Hell",
+		"dark": "Dunkel",
+		"system": "System"
+	},
+	"Menu": {
+		"fullMenu": "Ganze Preisliste",
+		"categories": "Kategorien",
+		"viewModels": "Modelle ansehen: {tier}",
+		"navigationLabel": "Kategorien der Speisekarte",
+		"pageTitle": "Preisliste",
+		"pageSubtitle": "Wähle deine Shisha, einen Snack und ein gutes Getränk.",
+		"empty": "Die Speisekarte ist derzeit nicht verfügbar."
+	},
+	"Landing": {
+		"nav": {
+			"dailyFlavours": "Tagessorten",
+			"menu": "Preisliste",
+			"gallery": "Galerie",
+			"contact": "Kontakt"
+		},
+		"hero": {
+			"title": "Für alle, die eine gute Shisha zu schätzen wissen.",
+			"description": "Eine gemütliche Shisha-Bar im Zentrum von Bratislava. Komm mit Freunden auf eine Shisha vorbei, schalte kurz ab oder arbeite bei uns ganz entspannt.",
+			"reservationNote": "Wir haben nur wenige Plätze und von Freitag bis Sonntag ist es bei uns oft voll.",
+			"cta": "Anrufen und reservieren",
+			"secondaryCta": "Tagessorten ansehen",
+			"exclusiveHookah": "Exklusive Shisha"
+		},
+		"dailyFlavours": {
+			"empty": "Die Tagesauswahl ist noch nicht verfügbar. Frag gerne unser Team.",
+			"unavailable": "Die Tagessorten konnten nicht geladen werden. Frag gerne unser Team."
+		},
+		"hours": {
+			"closed": "Geschlossen",
+			"unavailable": "Die Öffnungszeiten sind derzeit nicht verfügbar."
+		},
+		"services": {
+			"title": "Unsere Shishas",
+			"menuLink": "Shishas auf der Karte"
+		},
+		"gallery": {
+			"title": "Galerie",
+			"navigationLabel": "Galeriekategorien",
+			"standard": "Standard-Shishas",
+			"exclusive": "Exklusive Shishas",
+			"systems": "Hitzemanagementsysteme",
+			"openImage": "Foto von {name} vergrößern",
+			"closeImage": "Foto schließen",
+			"empty": "Die Galerie ist derzeit nicht verfügbar."
+		},
+		"footer": {
+			"contactTitle": "Kontakt",
+			"hoursTitle": "Öffnungszeiten",
+			"address": "Mickiewiczova 5, 811 07 Bratislava",
+			"directions": "Route planen",
+			"phone": "+421 948 455 534",
+			"email": "info@shishatown.sk",
+			"rights": "© 2026 Shisha Town. Alle Rechte vorbehalten."
+		}
+	}
 }

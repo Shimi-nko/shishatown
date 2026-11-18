@@ -7,7 +7,7 @@
 
 /* Smoke & Amber — warm charcoal neutrals, coal-glow amber accent */
 :root {
-	--background: oklch(0.97 0.005 85);
+	--background: oklch(0.975 0.01 82);
 	--foreground: oklch(0.18 0.01 60);
 	--card: oklch(0.995 0.003 85);
 	--card-foreground: oklch(0.18 0.01 60);
@@ -17,12 +17,12 @@
 	--primary-foreground: oklch(0.98 0.005 85);
 	--secondary: oklch(0.94 0.008 80);
 	--secondary-foreground: oklch(0.22 0.015 60);
-	--muted: oklch(0.94 0.008 80);
-	--muted-foreground: oklch(0.48 0.015 70);
+	--muted: oklch(0.94 0.016 80);
+	--muted-foreground: oklch(0.46 0.025 70);
 	--accent: oklch(0.94 0.008 80);
 	--accent-foreground: oklch(0.22 0.015 60);
 	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.89 0.008 80);
+	--border: oklch(0.87 0.018 80);
 	--input: oklch(0.89 0.008 80);
 	--ring: oklch(0.6 0.06 70);
 	--chart-1: oklch(0.87 0.008 80);
@@ -39,10 +39,9 @@
 	--sidebar-accent-foreground: oklch(0.22 0.015 60);
 	--sidebar-border: oklch(0.89 0.008 80);
 	--sidebar-ring: oklch(0.6 0.06 70);
-	--brand-accent: oklch(0.5 0.115 65);
+	--brand-accent: oklch(0.47 0.105 59);
 	--brand-accent-foreground: oklch(0.98 0.005 85);
-	--brand-ink: oklch(0.14 0.01 60);
-	/* keep in sync with site-header (logo h-10 + py-4 / md:py-6) */
+	--site-gutter: clamp(1.25rem, 4.5vw, 4rem);
 	--header-height: 72px;
 }
 
@@ -57,7 +56,6 @@
 	--color-foreground: var(--foreground);
 	--color-brand-accent: var(--brand-accent);
 	--color-brand-accent-foreground: var(--brand-accent-foreground);
-	--color-brand-ink: var(--brand-ink);
 	--font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
 	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	--font-heading: "Inter Variable", "Inter", system-ui, sans-serif;
@@ -113,11 +111,11 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--background: oklch(0.16 0.01 60);
-		--foreground: oklch(0.95 0.006 85);
-	}
+@utility site-container {
+	width: 100%;
+	max-width: 84rem;
+	margin-inline: auto;
+	padding-inline: var(--site-gutter);
 }
 
 body {
@@ -127,18 +125,18 @@ body {
 }
 
 .dark {
-	--background: oklch(0.16 0.01 60);
+	--background: oklch(0.18 0.012 62);
 	--foreground: oklch(0.95 0.006 85);
-	--card: oklch(0.205 0.012 65);
+	--card: oklch(0.225 0.015 65);
 	--card-foreground: oklch(0.95 0.006 85);
-	--popover: oklch(0.205 0.012 65);
+	--popover: oklch(0.225 0.015 65);
 	--popover-foreground: oklch(0.95 0.006 85);
 	--primary: oklch(0.92 0.008 85);
 	--primary-foreground: oklch(0.2 0.012 65);
 	--secondary: oklch(0.27 0.012 65);
 	--secondary-foreground: oklch(0.95 0.006 85);
-	--muted: oklch(0.27 0.012 65);
-	--muted-foreground: oklch(0.66 0.015 75);
+	--muted: oklch(0.25 0.018 67);
+	--muted-foreground: oklch(0.73 0.022 77);
 	--accent: oklch(0.27 0.012 65);
 	--accent-foreground: oklch(0.95 0.006 85);
 	--destructive: oklch(0.704 0.191 22.216);
@@ -158,9 +156,8 @@ body {
 	--sidebar-accent-foreground: oklch(0.95 0.006 85);
 	--sidebar-border: oklch(0.95 0.01 85 / 12%);
 	--sidebar-ring: oklch(0.6 0.05 72);
-	--brand-accent: oklch(0.78 0.13 75);
+	--brand-accent: oklch(0.8 0.115 75);
 	--brand-accent-foreground: oklch(0.2 0.02 65);
-	--brand-ink: oklch(0.13 0.008 60);
 }
 
 @layer base {
@@ -175,6 +172,9 @@ body {
 	}
 	:focus-visible {
 		@apply outline-2 outline-offset-2 outline-ring;
+	}
+	::selection {
+		@apply bg-brand-accent text-brand-accent-foreground;
 	}
 }
 

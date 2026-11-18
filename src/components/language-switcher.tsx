@@ -1,8 +1,8 @@
 "use client";
 
 import { Check, Languages } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { useTransition } from "react";
+import { useLocale } from "next-intl";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -10,8 +10,8 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { usePathname, useRouter } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { getPathname, usePathname } from "@/i18n/navigation";
+import type { routing } from "@/i18n/routing";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -23,18 +23,37 @@ const LOCALES: Record<Locale, string> = {
 	uk: "UK",
 };
 
-export function LanguageSwitcher() {
+function getMenuCategoryId(hash: string) {
+	try {
+		const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+		return target?.closest("[data-menu-category]")?.id;
+	} catch {
+		return undefined;
+	}
+}
+
+export function LanguageSwitcher({
+	label,
+	languages,
+}: {
+	label: string;
+	languages: { locale: Locale; name: string }[];
+}) {
 	const locale = useLocale() as Locale;
-	const t = useTranslations("Languages");
-	const router = useRouter();
 	const pathname = usePathname();
-	const [isPending, startTransition] = useTransition();
+	const [isPending, setPending] = useState(false);
 
 	const change = (loc: Locale) => {
 		if (loc === locale) return;
-		startTransition(() => {
-			router.replace(pathname, { locale: loc });
+		setPending(true);
+		const { search, hash } = window.location;
+		const categoryId =
+			pathname === "/menu" ? getMenuCategoryId(hash) : undefined;
+		const href = getPathname({
+			href: categoryId ? `/menu/${categoryId}` : pathname,
+			locale: loc,
 		});
+		window.location.replace(`${href}${search}${categoryId ? "" : hash}`);
 	};
 
 	return (
@@ -44,8 +63,8 @@ export function LanguageSwitcher() {
 					<Button
 						variant="outline"
 						aria-busy={isPending}
-						aria-label="Change language"
-						className="gap-2"
+						aria-label={label}
+						className="gap-2 max-md:min-h-11"
 					>
 						<Languages className="size-4" />
 						<span className="font-medium">{LOCALES[locale]}</span>
@@ -53,7 +72,7 @@ export function LanguageSwitcher() {
 				}
 			/>
 			<DropdownMenuContent align="end" className="min-w-[10rem]">
-				{routing.locales.map((loc) => {
+				{languages.map(({ locale: loc, name }) => {
 					const active = loc === locale;
 					return (
 						<DropdownMenuItem
@@ -61,7 +80,7 @@ export function LanguageSwitcher() {
 							onClick={() => change(loc)}
 							className="justify-between"
 						>
-							<span>{t(loc)}</span>
+							<span>{name}</span>
 							{active && <Check className="size-4" />}
 						</DropdownMenuItem>
 					);

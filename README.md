@@ -76,3 +76,14 @@ in admin order, without fallback profile URLs.
 The standalone `/gallery` page shows standard shishas first, exclusive shishas
 second, and heat management systems after them. Photos use optimized Next.js
 images and open in a larger view on click.
+
+## Docker caching
+
+Reuse a named volume for optimized images across container replacements. Add
+`--mount type=volume,source=shishatown-images,target=/app/.next/cache/images` to
+the existing `docker run` command.
+
+If a CDN sits in front of Next.js, forward `Accept` for `/_next/image` and
+include it and the full image query string in the cache key. The URL determines
+the page language. Slovak uses unprefixed URLs, and English, German, Russian,
+and Ukrainian use `/en`, `/de`, `/ru`, and `/uk` respectively.

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/metadata";
 import { getOpeningHours } from "@/lib/opening-hours";
 import { getSocialLinks } from "@/lib/social-links";
 import "../globals.css";
@@ -25,23 +26,12 @@ export async function generateMetadata({
 		return {};
 	}
 	const t = await getTranslations({ locale, namespace: "Metadata" });
-	const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-	const languages = Object.fromEntries(
-		routing.locales.map((l) => [l, `${baseUrl}/`]),
-	);
 	return {
-		metadataBase: new URL(baseUrl),
+		metadataBase: new URL(siteUrl),
 		title: t("title"),
 		description: t("description"),
 		keywords: t("keywords"),
 		icons: { icon: "/assets/favicon.png" },
-		alternates: {
-			canonical: "/",
-			languages: {
-				...languages,
-				"x-default": `${baseUrl}/`,
-			},
-		},
 		// robots: {
 		// 	index: true,
 		// 	follow: true,
@@ -86,7 +76,7 @@ async function LocalBusinessJsonLd({ locale }: { locale: string }) {
 		"@context": "https://schema.org",
 		"@type": "BarOrPub",
 		name: "Shisha Town Bratislava",
-		url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+		url: siteUrl,
 		telephone: "+421948455534",
 		email: "info@shishatown.sk",
 		sameAs: socialLinks.length ? socialLinks.map(({ url }) => url) : undefined,
@@ -127,12 +117,16 @@ export default async function RootLayout({
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}
-	setRequestLocale(locale);
 	const tA11y = await getTranslations({ locale, namespace: "A11y" });
 	const skipLabel = tA11y("skipToContent");
 
 	return (
-		<html lang={locale} className="h-full antialiased" suppressHydrationWarning>
+		<html
+			lang={locale}
+			className="h-full antialiased motion-safe:scroll-smooth"
+			data-scroll-behavior="smooth"
+			suppressHydrationWarning
+		>
 			<body className="min-h-full flex flex-col">
 				<ThemeProvider
 					attribute="class"
@@ -140,7 +134,7 @@ export default async function RootLayout({
 					enableSystem
 					disableTransitionOnChange
 				>
-					<NextIntlClientProvider>
+					<NextIntlClientProvider locale={locale} messages={null}>
 						<a
 							href="#main"
 							className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background focus:outline-2 focus:outline-offset-2 focus:outline-brand-accent"

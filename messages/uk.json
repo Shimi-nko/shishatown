@@ -1,117 +1,84 @@
 {
-  "A11y": {
-    "skipToContent": "Перейти до вмісту"
-  },
-  "Languages": {
-    "sk": "Словацька",
-    "en": "Англійська",
-    "de": "Німецька",
-    "ru": "Російська",
-    "uk": "Українська"
-  },
-  "Metadata": {
-    "title": "Shisha Town Bratislava — Найкраща кальянна у Братиславі",
-    "description": "Преміальні кальяни, якісний тютюн і андеграунд-атмосфера в центрі Братислави. Бронюйте столик.",
-    "keywords": "кальян, тютюн, Братислава, лаундж, hookah, shisha, Mickiewiczova",
-    "siteName": "Shisha Town Bratislava",
-    "ogLocale": "uk_UA"
-  },
-  "Menu": {
-    "navigationLabel": "Категорії меню",
-    "pageTitle": "Меню",
-    "pageSubtitle": "Обирай кальян, снек і добрий напій.",
-    "empty": "Меню наразі недоступне."
-  },
-  "Landing": {
-    "nav": {
-      "about": "Про нас",
-      "menu": "Меню",
-      "gallery": "Галерея",
-      "contact": "Контакти"
-    },
-    "hero": {
-      "title": "Shisha Town Bratislava",
-      "subtitle": "Найкраща кальянна у Братиславі",
-      "description": "Ми — команда молодих хлопців, які перетворили хобі на лаундж. Якісний тютюн, різні кальяни, напої та снеки — все в дружній розслабленій атмосфері.",
-      "cta": "Забронювати",
-      "secondaryCta": "Переглянути меню"
-    },
-    "hours": {
-      "title": "Години роботи",
-      "closed": "Зачинено",
-      "unavailable": "Години роботи наразі недоступні."
-    },
-    "services": {
-      "title": "Наші кальяни",
-      "subtitle": "Обираємо за категоріями, міксами та рекомендаціями персоналу.",
-      "items": {
-        "house": {
-          "title": "Домашні мікси",
-          "description": "Наші авторські мікси, яких більше ніде немає.",
-          "list": [
-            "Mystery Flow",
-            "Dark Mind",
-            "Silent Smoke",
-            "After Hours"
-          ]
-        },
-        "premium": {
-          "title": "Преміум сесія",
-          "description": "Відібрані тютюни та топ-мікси для максимального досвіду.",
-          "list": [
-            "Black Label",
-            "Deep Session",
-            "Cloud Control",
-            "Smooth Operator"
-          ]
-        },
-        "experimental": {
-          "title": "Експеримент",
-          "description": "Лімітки та спецмікси. Запитуй про улюблені.",
-          "list": [
-            "Unknown Batch",
-            "Off Menu",
-            "Staff Only",
-            "Secret Mix"
-          ]
-        }
-      },
-      "features": {
-        "quality": {
-          "title": "Топ якість",
-          "description": "Чесний сетап і тютюн."
-        },
-        "vibe": {
-          "title": "Андеграунд атмосфера",
-          "description": "Не гучно — автентично."
-        },
-        "limited": {
-          "title": "Мало місць",
-          "description": "Маленький спот — бронюй заздалегідь."
-        },
-        "reservation": {
-          "title": "Бронь",
-          "description": "Заброньовуй столик заздалегідь."
-        }
-      }
-    },
-    "gallery": {
-      "title": "Галерея",
-      "navigationLabel": "Категорії галереї",
-      "standard": "Стандартні кальяни",
-      "exclusive": "Ексклюзивні кальяни",
-      "systems": "Системи контролю жару",
-      "openImage": "Збільшити фото моделі {name}",
-      "closeImage": "Закрити фото",
-      "empty": "Галерея наразі недоступна."
-    },
-    "footer": {
-      "contactTitle": "Контакти",
-      "hoursTitle": "Години роботи",
-      "address": "Mickiewiczova 5, 811 07 Bratislava",
-      "phone": "+421 948 455 534",
-      "email": "info@shishatown.sk",
-      "rights": "© 2026 Shisha Town. Усі права захищено."
-    }
-  }
+	"A11y": {
+		"openNavigation": "Відкрити навігацію",
+		"closeNavigation": "Закрити навігацію",
+		"changeLanguage": "Змінити мову",
+		"skipToContent": "Перейти до вмісту"
+	},
+	"Languages": {
+		"sk": "Словацька",
+		"en": "Англійська",
+		"de": "Німецька",
+		"ru": "Російська",
+		"uk": "Українська"
+	},
+	"Metadata": {
+		"title": "Shisha Town Bratislava — Найкраща кальянна у Братиславі",
+		"description": "Затишний кальян-бар у центрі Братислави зі щоденною добіркою смаків. На п’ятницю й вихідні бронюй столик телефоном.",
+		"keywords": "кальян, тютюн, Братислава, лаундж, hookah, shisha, Mickiewiczova",
+		"siteName": "Shisha Town Bratislava",
+		"ogLocale": "uk_UA"
+	},
+	"Theme": {
+		"change": "Змінити тему",
+		"light": "Світла",
+		"dark": "Темна",
+		"system": "Системна"
+	},
+	"Menu": {
+		"fullMenu": "Повне меню",
+		"categories": "Категорії",
+		"viewModels": "Переглянути моделі: {tier}",
+		"navigationLabel": "Категорії меню",
+		"pageTitle": "Меню",
+		"pageSubtitle": "Обирай кальян, снек і добрий напій.",
+		"empty": "Меню наразі недоступне."
+	},
+	"Landing": {
+		"nav": {
+			"dailyFlavours": "Смаки дня",
+			"menu": "Меню",
+			"gallery": "Галерея",
+			"contact": "Контакти"
+		},
+		"hero": {
+			"title": "Для тих, хто цінує хороший кальян.",
+			"description": "Затишний кальян-бар у центрі Братислави. Заходь на кальян із друзями, трохи перепочинь або спокійно попрацюй у нас.",
+			"reservationNote": "Місць небагато, а з п’ятниці до неділі в нас часто все зайнято.",
+			"cta": "Зателефонувати для бронювання",
+			"secondaryCta": "Переглянути смаки дня",
+			"exclusiveHookah": "Ексклюзивний кальян"
+		},
+		"dailyFlavours": {
+			"empty": "Список смаків поки недоступний. Запитай у персоналу, що є в наявності.",
+			"unavailable": "Не вдалося завантажити смаки дня. Запитай у персоналу, що є в наявності."
+		},
+		"hours": {
+			"closed": "Зачинено",
+			"unavailable": "Години роботи наразі недоступні."
+		},
+		"services": {
+			"title": "Наші кальяни",
+			"menuLink": "Кальяни в меню"
+		},
+		"gallery": {
+			"title": "Галерея",
+			"navigationLabel": "Категорії галереї",
+			"standard": "Стандартні кальяни",
+			"exclusive": "Ексклюзивні кальяни",
+			"systems": "Системи контролю жару",
+			"openImage": "Збільшити фото моделі {name}",
+			"closeImage": "Закрити фото",
+			"empty": "Галерея наразі недоступна."
+		},
+		"footer": {
+			"contactTitle": "Контакти",
+			"hoursTitle": "Години роботи",
+			"address": "Mickiewiczova 5, 811 07 Bratislava",
+			"directions": "Прокласти маршрут",
+			"phone": "+421 948 455 534",
+			"email": "info@shishatown.sk",
+			"rights": "© 2026 Shisha Town. Усі права захищено."
+		}
+	}
 }

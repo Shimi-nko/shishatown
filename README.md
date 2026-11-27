@@ -31,11 +31,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Production build on Hetzner
 
-Build the production image.
+The site runs behind the nginx-proxy + acme-companion stack. That stack must
+be running and own the external `proxy` network. Deploy from the project
+directory on the server.
 
 ```sh
-docker build -t shishatown .
+./x-deploy.sh
 ```
+
+It pulls the checked-out branch, rebuilds the image from scratch and recreates the container.
+Old images stay behind; reclaim space with `docker image prune`.
+
+`compose.yaml` serves `www.shishatown.sk` and `shishatown.sk` on port 3000 and
+requests their certificate. `next.config.ts` permanently redirects
+`shishatown.sk` to `https://www.shishatown.sk`. The certificate email comes
+from the companion's `DEFAULT_EMAIL`.
 
 The Dockerfile sets `NEXT_PUBLIC_SITE_URL` to `https://www.shishatown.sk` at build
 time. This enables indexing and adds the sitemap to `robots.txt`. For a staging
@@ -85,9 +95,8 @@ images and open in a larger view on click.
 
 ## Docker caching
 
-Reuse a named volume for optimized images across container replacements. Add
-`--mount type=volume,source=shishatown-images,target=/app/.next/cache/images` to
-the existing `docker run` command.
+Optimized images are kept in the `images` named volume, so they survive
+container replacements.
 
 If a CDN sits in front of Next.js, forward `Accept` for `/_next/image` and
 include it and the full image query string in the cache key. The URL determines

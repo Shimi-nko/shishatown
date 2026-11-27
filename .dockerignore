@@ -18,3 +18,4 @@ IMG_*.PNG
 IMG_*.png
 out
 build
+compose.yaml

@@ -1,0 +1,28 @@
+# Runs behind the nginx-proxy + acme-companion stack, which must already be up
+# and own the external `proxy` network. Deploy with `./x-deploy.sh`.
+name: shishatown
+
+services:
+  web:
+    build: .
+    image: shishatown-web
+    restart: always
+    expose:
+      - "3000"
+    environment:
+      VIRTUAL_HOST: www.shishatown.sk,shishatown.sk
+      VIRTUAL_PORT: "3000"
+      # Both names: acme-companion v2.8+ reads ACME_*, older only LETSENCRYPT_*.
+      ACME_HOST: www.shishatown.sk,shishatown.sk
+      LETSENCRYPT_HOST: www.shishatown.sk,shishatown.sk
+    volumes:
+      - images:/app/.next/cache/images
+    networks:
+      - proxy
+
+volumes:
+  images:
+
+networks:
+  proxy:
+    external: true

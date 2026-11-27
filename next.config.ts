@@ -21,9 +21,17 @@ const nextConfig: NextConfig = {
 		];
 	},
 	async redirects() {
-		return priceListEnabled
-			? [{ source: "/cennik", destination: "/menu", permanent: true }]
-			: [];
+		return [
+			{
+				source: "/:path*",
+				has: [{ type: "host", value: "shishatown.sk" }],
+				destination: "https://www.shishatown.sk/:path*",
+				permanent: true,
+			},
+			...(priceListEnabled
+				? [{ source: "/cennik", destination: "/menu", permanent: true }]
+				: []),
+		];
 	},
 	allowedDevOrigins: ["192.168.102.91", "192.168.8.4", "192.168.102.171"],
 	experimental: {

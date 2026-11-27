@@ -1,10 +1,12 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { unstable_rethrow } from "next/navigation";
+import { notFound, unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
+import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { getDailyMenu } from "@/lib/daily-menu";
 import { getGallery } from "@/lib/gallery";
 import { directionsUrl } from "@/lib/location";
@@ -26,8 +28,10 @@ const homeColumns =
 	"md:grid-cols-[minmax(0,1fr)_minmax(14rem,38%)] md:gap-x-10 lg:grid-cols-2 lg:gap-x-12";
 
 export default async function Home({ params }: Props) {
-	await connection();
 	const { locale } = await params;
+	if (!hasLocale(routing.locales, locale)) notFound();
+	await connection();
+
 	const [t, gallery, dailyMenu, menu] = await Promise.all([
 		getTranslations({ locale, namespace: "Landing" }),
 		getGallery(locale).catch((error: unknown) => {

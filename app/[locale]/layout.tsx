@@ -18,7 +18,7 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
 	metadataBase: new URL(siteUrl),
-	icons: { icon: "/assets/favicon.png" },
+	icons: { icon: "/assets/favicon.png", apple: "/apple-touch-icon.png" },
 };
 
 const daysOfWeek = [

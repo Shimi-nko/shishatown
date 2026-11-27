@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 	return {
 		title: t("title"),
 		description: t("description"),
-		icons: { icon: "/assets/favicon.png" },
+		icons: { icon: "/assets/favicon.png", apple: "/apple-touch-icon.png" },
 	};
 }
 

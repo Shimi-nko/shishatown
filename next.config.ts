@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
 	images: {
 		remotePatterns: [new URL("https://admin.shishatown.sk/storage/**")],
 	},
+	async rewrites() {
+		return [
+			{ source: "/apple-touch-icon.png", destination: "/assets/favicon.png" },
+			{
+				source: "/apple-touch-icon-precomposed.png",
+				destination: "/assets/favicon.png",
+			},
+		];
+	},
 	async redirects() {
 		return priceListEnabled
 			? [{ source: "/cennik", destination: "/menu", permanent: true }]

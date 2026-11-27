@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { routing } from "@/i18n/routing";
-import { isIndexable, siteUrl } from "@/lib/metadata";
+import { siteUrl } from "@/lib/metadata";
 import { getOpeningHours } from "@/lib/opening-hours";
 import { getSocialLinks } from "@/lib/social-links";
 import "../globals.css";
@@ -16,42 +16,10 @@ export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-	params,
-}: {
-	params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-	const { locale } = await params;
-	if (!hasLocale(routing.locales, locale)) {
-		return {};
-	}
-	const t = await getTranslations({ locale, namespace: "Metadata" });
-	return {
-		metadataBase: new URL(siteUrl),
-		title: t("title"),
-		description: t("description"),
-		keywords: t("keywords"),
-		icons: { icon: "/assets/favicon.png" },
-		robots: {
-			index: isIndexable,
-			follow: isIndexable,
-		},
-		openGraph: {
-			title: t("title"),
-			description: t("description"),
-			siteName: t("siteName"),
-			locale: t("ogLocale"),
-			type: "website",
-			images: ["/assets/main_background.jpg"],
-		},
-		twitter: {
-			card: "summary_large_image",
-			title: t("title"),
-			description: t("description"),
-			images: ["/assets/main_background.jpg"],
-		},
-	};
-}
+export const metadata: Metadata = {
+	metadataBase: new URL(siteUrl),
+	icons: { icon: "/assets/favicon.png" },
+};
 
 const daysOfWeek = [
 	"Monday",

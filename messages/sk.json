@@ -13,11 +13,16 @@
 		"uk": "Ukrajinsky"
 	},
 	"Metadata": {
-		"title": "Shisha Town Bratislava — Najlepšia shisha v Bratislave",
-		"description": "Útulný shisha bar v centre Bratislavy s dennou ponukou príchutí. Na piatok a víkend si rezervuj stôl telefonicky.",
+		"title": "Shisha Town | Shisha bar v centre Bratislavy",
+		"description": "Útulný shisha bar v centre Bratislavy, kde sa ponuka príchutí mení každý deň. Na piatok a víkend si rezervuj stôl telefonicky.",
 		"keywords": "shisha, vodná fajka, Bratislava, lounge, tabak, hookah, fajčiareň, Mickiewiczova",
 		"siteName": "Shisha Town Bratislava",
 		"ogLocale": "sk_SK"
+	},
+	"NotFound": {
+		"title": "Stránka sa nenašla",
+		"description": "Odkaz už možno neplatí alebo je v adrese preklep.",
+		"home": "Späť na úvod"
 	},
 	"Theme": {
 		"change": "Zmeniť vzhľad",
@@ -32,6 +37,7 @@
 		"navigationLabel": "Kategórie menu",
 		"pageTitle": "Cenník",
 		"pageSubtitle": "Vyber si shishu, niečo pod zub a poriadny drink.",
+		"metadataDescription": "Pozri si ponuku a ceny vodných fajok, nápojov a občerstvenia v Shisha Town Bratislava.",
 		"empty": "Cenník je zatiaľ prázdny.",
 		"unavailable": "Cenník sa nepodarilo načítať."
 	},
@@ -64,6 +70,7 @@
 		},
 		"gallery": {
 			"title": "Galéria",
+			"metadataDescription": "Pozri si štandardné a exkluzívne vodné fajky aj regulátory tepla v Shisha Town Bratislava.",
 			"navigationLabel": "Kategórie galérie",
 			"standard": "Štandardné vodné fajky",
 			"exclusive": "Exkluzívne vodné fajky",

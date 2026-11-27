@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: Props) {
 
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "Menu" });
-	return {
-		...getPageMetadata("/menu", locale),
-		title: `${t("pageTitle")} | Shisha Town Bratislava`,
-	};
+	return getPageMetadata("/menu", locale, {
+		title: t("pageTitle"),
+		description: t("metadataDescription"),
+	});
 }
 
 export default async function MenuPage({ params }: Props) {

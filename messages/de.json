@@ -13,11 +13,16 @@
 		"uk": "Ukrainisch"
 	},
 	"Metadata": {
-		"title": "Shisha Town Bratislava — Die beste Shisha in Bratislava",
+		"title": "Shisha Town | Shisha-Bar im Zentrum von Bratislava",
 		"description": "Gemütliche Shisha-Bar im Zentrum von Bratislava mit täglich wechselnden Sorten. Reserviere für Freitag oder das Wochenende telefonisch.",
 		"keywords": "shisha, hookah, Bratislava, lounge, Tabak, Raucherlounge, Mickiewiczova",
 		"siteName": "Shisha Town Bratislava",
 		"ogLocale": "de_DE"
+	},
+	"NotFound": {
+		"title": "Seite nicht gefunden",
+		"description": "Der Link ist möglicherweise veraltet oder die Adresse enthält einen Tippfehler.",
+		"home": "Zur Startseite"
 	},
 	"Theme": {
 		"change": "Darstellung ändern",
@@ -32,6 +37,7 @@
 		"navigationLabel": "Kategorien der Speisekarte",
 		"pageTitle": "Preisliste",
 		"pageSubtitle": "Wähle deine Shisha, einen Snack und ein gutes Getränk.",
+		"metadataDescription": "Entdecke das Angebot und die Preise für Shishas, Getränke und Snacks bei Shisha Town Bratislava.",
 		"empty": "Die Preisliste enthält noch keine Einträge.",
 		"unavailable": "Die Preisliste konnte nicht geladen werden."
 	},
@@ -64,6 +70,7 @@
 		},
 		"gallery": {
 			"title": "Galerie",
+			"metadataDescription": "Entdecke die Standard-Shishas, exklusiven Shishas und Hitzemanagementsysteme bei Shisha Town Bratislava.",
 			"navigationLabel": "Galeriekategorien",
 			"standard": "Standard-Shishas",
 			"exclusive": "Exklusive Shishas",

@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
 	},
 	allowedDevOrigins: ["192.168.102.91", "192.168.8.4", "192.168.102.171"],
 	experimental: {
+		globalNotFound: true,
 		optimizePackageImports: ["lucide-react", "@base-ui/react"],
 	},
 };

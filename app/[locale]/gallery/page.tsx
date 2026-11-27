@@ -19,10 +19,10 @@ type Props = {
 export async function generateMetadata({ params }: Props) {
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "Landing.gallery" });
-	return {
-		...getPageMetadata("/gallery", locale),
-		title: `${t("title")} | Shisha Town Bratislava`,
-	};
+	return getPageMetadata("/gallery", locale, {
+		title: t("title"),
+		description: t("metadataDescription"),
+	});
 }
 
 export default async function GalleryPage({ params }: Props) {

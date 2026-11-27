@@ -32,7 +32,8 @@
 		"navigationLabel": "Kategórie menu",
 		"pageTitle": "Cenník",
 		"pageSubtitle": "Vyber si shishu, niečo pod zub a poriadny drink.",
-		"empty": "Menu momentálne nie je dostupné."
+		"empty": "Cenník je zatiaľ prázdny.",
+		"unavailable": "Cenník sa nepodarilo načítať."
 	},
 	"Landing": {
 		"nav": {
@@ -67,9 +68,11 @@
 			"standard": "Štandardné vodné fajky",
 			"exclusive": "Exkluzívne vodné fajky",
 			"systems": "Regulátory tepla",
+			"systemsDescription": "K štandardnej vodnej fajke dostaneš Kaloud. Pri exkluzívnej vodnej fajke si môžeš vybrať z regulátorov nižšie.",
 			"openImage": "Zväčšiť fotografiu modelu {name}",
 			"closeImage": "Zavrieť fotografiu",
-			"empty": "Galéria momentálne nie je dostupná."
+			"empty": "Galéria je zatiaľ prázdna.",
+			"unavailable": "Galériu sa nepodarilo načítať."
 		},
 		"footer": {
 			"contactTitle": "Kontakt",

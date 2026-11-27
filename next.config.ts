@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { priceListEnabled } from "./src/lib/price-list";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -8,7 +9,12 @@ const nextConfig: NextConfig = {
 	reactStrictMode: true,
 	poweredByHeader: false,
 	images: {
-		remotePatterns: [new URL("https://shishatown-admin.carma.dev/storage/**")],
+		remotePatterns: [new URL("https://admin.shishatown.sk/storage/**")],
+	},
+	async redirects() {
+		return priceListEnabled
+			? [{ source: "/cennik", destination: "/menu", permanent: true }]
+			: [];
 	},
 	allowedDevOrigins: ["192.168.102.91", "192.168.8.4", "192.168.102.171"],
 	experimental: {

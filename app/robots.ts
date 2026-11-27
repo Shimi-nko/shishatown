@@ -1,21 +1,11 @@
 import type { MetadataRoute } from "next";
+import { isIndexable, siteUrl } from "@/lib/metadata";
 
-// const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-//
-// export default function robots(): MetadataRoute.Robots {
-// 	return {
-// 		rules: [{ userAgent: "*", allow: "/" }],
-// 		sitemap: `${baseUrl}/sitemap.xml`,
-// 		host: baseUrl,
-// 	};
-// }
 export default function robots(): MetadataRoute.Robots {
-	return {
-		rules: [
-			{
-				userAgent: "*",
-				disallow: "/",
-			},
-		],
-	};
+	return isIndexable
+		? {
+				rules: { userAgent: "*", allow: "/" },
+				sitemap: new URL("/sitemap.xml", siteUrl).href,
+			}
+		: { rules: { userAgent: "*", disallow: "/" } };
 }

@@ -10,6 +10,7 @@ import { getGallery } from "@/lib/gallery";
 import { directionsUrl } from "@/lib/location";
 import { getMenuWithSlugs } from "@/lib/menu";
 import { getPageMetadata } from "@/lib/metadata";
+import { priceListEnabled } from "@/lib/price-list";
 import { shishaTierByMenuItemId } from "@/lib/shisha-tiers";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +24,6 @@ export async function generateMetadata({ params }: Props) {
 
 const homeColumns =
 	"md:grid-cols-[minmax(0,1fr)_minmax(14rem,38%)] md:gap-x-10 lg:grid-cols-2 lg:gap-x-12";
-const photoColumn = "md:w-full md:max-w-76 md:justify-self-center";
 
 export default async function Home({ params }: Props) {
 	await connection();
@@ -40,11 +40,13 @@ export default async function Home({ params }: Props) {
 			console.error("Failed to load homepage daily menu", error);
 			return undefined;
 		}),
-		getMenuWithSlugs(locale).catch((error: unknown) => {
-			unstable_rethrow(error);
-			console.error("Failed to load homepage shisha prices", error);
-			return [];
-		}),
+		priceListEnabled
+			? getMenuWithSlugs(locale).catch((error: unknown) => {
+					unstable_rethrow(error);
+					console.error("Failed to load homepage shisha prices", error);
+					return [];
+				})
+			: [],
 	]);
 	const exclusiveModels =
 		gallery?.shishas.filter(
@@ -75,15 +77,12 @@ export default async function Home({ params }: Props) {
 				id="home-hero"
 				aria-labelledby="home-title"
 				className={cn(
-					"site-container grid items-center gap-6 pt-9 sm:gap-8 sm:pt-12 lg:pt-14",
+					"site-container page-start grid items-center gap-6 sm:gap-8",
 					model?.image_url && homeColumns,
 				)}
 			>
 				<div className="min-w-0">
-					<h1
-						id="home-title"
-						className="max-w-[20ch] text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-balance wrap-anywhere"
-					>
+					<h1 id="home-title" className="page-title max-w-[20ch] text-balance">
 						{t("hero.title")}
 					</h1>
 					<p
@@ -112,7 +111,7 @@ export default async function Home({ params }: Props) {
 						</a>
 						<a
 							href="#daily-flavours"
-							className="inline-flex min-h-11 items-center py-2 text-sm font-medium text-brand-accent underline decoration-current/45 underline-offset-4 hover:decoration-current"
+							className="text-action inline-flex min-h-11 items-center py-2 text-sm text-brand-accent"
 						>
 							{t("hero.secondaryCta")}
 						</a>
@@ -122,22 +121,20 @@ export default async function Home({ params }: Props) {
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label={`${t("footer.directions")} · Google Maps`}
-						className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-medium underline decoration-current/45 underline-offset-4 hover:decoration-current"
+						className="text-action mt-1 inline-flex min-h-11 items-center gap-1 rounded-sm text-sm"
 					>
 						{t("footer.directions")}
 						<ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
 					</a>
 				</div>
 				{model?.image_url && (
-					<figure
-						className={cn("w-full max-w-56 justify-self-center", photoColumn)}
-					>
-						<div className="relative aspect-[5/8] overflow-hidden rounded-xl">
+					<figure className="w-full max-w-40 justify-self-center sm:max-w-56 md:max-w-64">
+						<div className="photo-frame relative aspect-[5/8]">
 							<Image
 								src={model.image_url}
 								alt=""
 								fill
-								sizes="(min-width: 48rem) 19rem, 14rem"
+								sizes="(min-width: 48rem) 16rem, (min-width: 40rem) 14rem, 10rem"
 								className="object-contain"
 								loading="eager"
 								fetchPriority="high"
@@ -156,20 +153,17 @@ export default async function Home({ params }: Props) {
 			<section
 				id="daily-flavours"
 				aria-labelledby="daily-flavours-title"
-				className="site-container mt-12 scroll-mt-[calc(var(--header-height)+1.25rem)] sm:mt-16"
+				className="site-container site-section-gap scroll-mt-[calc(var(--header-height)+1.25rem)]"
 			>
-				<div className="grid overflow-hidden rounded-xl bg-card text-card-foreground lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-					<header className="min-w-0 bg-brand-accent p-5 text-brand-accent-foreground sm:p-7 lg:p-8">
-						<h2
-							id="daily-flavours-title"
-							className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance wrap-anywhere sm:text-5xl"
-						>
+				<div className="grid gap-4 rounded-xl bg-card p-5 text-card-foreground sm:p-7 lg:p-8">
+					<header className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+						<h2 id="daily-flavours-title" className="section-title">
 							{t("nav.dailyFlavours")}
 						</h2>
 						{dailyMenu && (
 							<time
 								dateTime={dailyMenu.date}
-								className="mt-3 block text-sm font-medium"
+								className="text-sm font-medium text-muted-foreground"
 							>
 								{new Intl.DateTimeFormat(locale, {
 									dateStyle: "long",
@@ -178,7 +172,7 @@ export default async function Home({ params }: Props) {
 							</time>
 						)}
 					</header>
-					<div className="min-w-0 px-5 py-4 sm:px-7 sm:py-6 lg:px-8">
+					<div className="min-w-0">
 						{dailyMenu ? (
 							<>
 								{typeof dailyMenu.description === "string" &&
@@ -187,11 +181,11 @@ export default async function Home({ params }: Props) {
 											{dailyMenu.description}
 										</p>
 									)}
-								<ul role="list" className="grid gap-x-6 sm:grid-cols-2">
+								<ul role="list" className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
 									{dailyMenu.flavours.map(({ id, name, marketing_name }) => (
 										<li
 											key={id}
-											className="min-w-0 py-2.5 leading-snug font-medium wrap-anywhere sm:text-lg"
+											className="min-w-0 py-1 leading-snug font-medium wrap-anywhere"
 										>
 											{(typeof marketing_name === "string" &&
 												marketing_name.trim()) ||
@@ -217,12 +211,9 @@ export default async function Home({ params }: Props) {
 				<section
 					id="menu"
 					aria-labelledby="shisha-selection-title"
-					className="site-container mt-12 scroll-mt-[calc(var(--header-height)+1.25rem)] sm:mt-16"
+					className="site-container site-section-gap scroll-mt-[calc(var(--header-height)+1.25rem)]"
 				>
-					<h2
-						id="shisha-selection-title"
-						className="text-3xl leading-tight font-semibold tracking-tight text-pretty sm:text-4xl"
-					>
+					<h2 id="shisha-selection-title" className="section-title">
 						{t("services.title")}
 					</h2>
 					<ul
@@ -237,7 +228,7 @@ export default async function Home({ params }: Props) {
 								{hasModels ? (
 									<Link
 										href={`/gallery#${tier}`}
-										className="flex min-h-11 items-center gap-2 rounded-sm py-1 leading-snug font-semibold text-brand-accent underline decoration-current/45 underline-offset-4 hover:decoration-current"
+										className="text-action flex min-h-11 items-center gap-2 rounded-sm py-1 leading-snug font-semibold text-brand-accent"
 									>
 										<span className="wrap-anywhere">
 											{t(`gallery.${tier}`)}
@@ -260,7 +251,7 @@ export default async function Home({ params }: Props) {
 					{shishaCategory && (
 						<Link
 							href={`/menu#${encodeURIComponent(shishaCategory.slug)}`}
-							className="mt-2 inline-flex min-h-11 items-center rounded-sm py-2 text-sm font-medium underline decoration-current/45 underline-offset-4 hover:decoration-current"
+							className="text-action mt-2 inline-flex min-h-11 items-center rounded-sm py-2 text-sm"
 						>
 							{t("services.menuLink")}
 						</Link>

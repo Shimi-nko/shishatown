@@ -14,7 +14,7 @@ function GalleryModelLink({
 	return (
 		<Link
 			href={`/gallery#${section}`}
-			className="self-start py-1 text-sm text-brand-accent underline decoration-current/45 underline-offset-4 hover:decoration-current max-md:flex max-md:min-h-11 max-md:items-center"
+			className="text-action self-start py-1 text-sm text-brand-accent max-md:flex max-md:min-h-11 max-md:items-center"
 		>
 			{t("viewModels", { tier })}
 		</Link>

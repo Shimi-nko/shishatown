@@ -60,7 +60,7 @@ export function MenuNav({ sections, ariaLabel, chooserLabel }: MenuNavProps) {
 		<nav
 			ref={navRef}
 			aria-label={ariaLabel}
-			className="sticky top-(--header-height) z-20 -mx-(--site-gutter) border-b border-border bg-background px-(--site-gutter) lg:top-[calc(var(--header-height)+1rem)] lg:mx-0 lg:max-h-[calc(100dvh-var(--header-height)-2rem)] lg:overflow-y-auto lg:border-b-0 lg:bg-transparent lg:px-0 lg:pe-4"
+			className="sticky top-(--header-height) z-20 -mx-(--site-gutter) bg-background px-(--site-gutter) lg:top-[calc(var(--header-height)+1rem)] lg:mx-0 lg:max-h-[calc(100dvh-var(--header-height)-2rem)] lg:overflow-y-auto lg:px-0 lg:pe-4"
 		>
 			<div ref={mobileNavRef} className="flex min-w-0 items-center lg:hidden">
 				<DropdownMenu modal={false}>
@@ -68,7 +68,7 @@ export function MenuNav({ sections, ariaLabel, chooserLabel }: MenuNavProps) {
 						render={
 							<Button
 								variant="ghost"
-								className="-ms-2 h-11 min-w-0 max-w-full justify-start gap-2 px-2"
+								className="-ms-2 h-(--category-bar-height) min-w-0 max-w-full justify-start gap-2 px-2"
 							>
 								<span className="shrink-0">{chooserLabel}</span>
 								<ChevronDown

@@ -98,8 +98,8 @@ export const getDailyMenuTodayUrl = (params?: DailyMenuTodayParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/daily-menu?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/daily-menu`;
+		? `https://admin.shishatown.sk/api/v1/daily-menu?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/daily-menu`;
 };
 
 /**
@@ -155,8 +155,8 @@ export const getHeatManagementSystemIndexUrl = (
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/heat-management-systems?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/heat-management-systems`;
+		? `https://admin.shishatown.sk/api/v1/heat-management-systems?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/heat-management-systems`;
 };
 
 /**
@@ -207,8 +207,8 @@ export const getMenuIndexUrl = (params?: MenuIndexParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/menu?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/menu`;
+		? `https://admin.shishatown.sk/api/v1/menu?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/menu`;
 };
 
 /**
@@ -259,8 +259,8 @@ export const getMenuItemIndexUrl = (params?: MenuItemIndexParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/menu-items?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/menu-items`;
+		? `https://admin.shishatown.sk/api/v1/menu-items?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/menu-items`;
 };
 
 /**
@@ -310,8 +310,8 @@ export const getOpeningHourIndexUrl = (params?: OpeningHourIndexParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/opening-hours?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/opening-hours`;
+		? `https://admin.shishatown.sk/api/v1/opening-hours?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/opening-hours`;
 };
 
 /**
@@ -371,8 +371,8 @@ export const getAuthRegisterUrl = (params?: AuthRegisterParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/auth/register?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/auth/register`;
+		? `https://admin.shishatown.sk/api/v1/auth/register?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/auth/register`;
 };
 
 /**
@@ -438,8 +438,8 @@ export const getAuthLoginUrl = (params?: AuthLoginParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/auth/login?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/auth/login`;
+		? `https://admin.shishatown.sk/api/v1/auth/login?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/auth/login`;
 };
 
 /**
@@ -506,8 +506,8 @@ export const getAuthLogoutUrl = (params?: AuthLogoutParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/auth/logout?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/auth/logout`;
+		? `https://admin.shishatown.sk/api/v1/auth/logout?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/auth/logout`;
 };
 
 /**
@@ -564,8 +564,8 @@ export const getAuthMeUrl = (params?: AuthMeParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/me?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/me`;
+		? `https://admin.shishatown.sk/api/v1/me?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/me`;
 };
 
 /**
@@ -609,8 +609,8 @@ export const getSocialLinkIndexUrl = (params?: SocialLinkIndexParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/socials?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/socials`;
+		? `https://admin.shishatown.sk/api/v1/socials?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/socials`;
 };
 
 /**
@@ -659,8 +659,8 @@ export const getTeamMemberIndexUrl = (params?: TeamMemberIndexParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/team?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/team`;
+		? `https://admin.shishatown.sk/api/v1/team?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/team`;
 };
 
 /**
@@ -719,8 +719,8 @@ export const getShishaIndexUrl = (params?: ShishaIndexParams) => {
 	const stringifiedParams = normalizedParams.toString();
 
 	return stringifiedParams.length > 0
-		? `https://shishatown-admin.carma.dev/api/v1/shishas?${stringifiedParams}`
-		: `https://shishatown-admin.carma.dev/api/v1/shishas`;
+		? `https://admin.shishatown.sk/api/v1/shishas?${stringifiedParams}`
+		: `https://admin.shishatown.sk/api/v1/shishas`;
 };
 
 /**

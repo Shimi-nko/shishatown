@@ -4,8 +4,8 @@ import { dailyMenuToday } from "@client/client";
 
 export async function getDailyMenu(locale: string) {
 	const response = await dailyMenuToday(undefined, {
-		// Match the daily menu's Cache-Control: max-age=60.
-		next: { revalidate: 60 },
+		// Let the API switch lineups at its configured publish time.
+		cache: "no-store",
 		headers: { Accept: "application/json", "Accept-Language": locale },
 	});
 

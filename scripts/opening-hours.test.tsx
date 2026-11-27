@@ -39,7 +39,7 @@ test("fetches hours with the locale and five-minute cache, ordered Monday first"
 	);
 	expect(await getOpeningHours("uk")).toEqual([open(1), closed]);
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/opening-hours",
+		"https://admin.shishatown.sk/api/v1/opening-hours",
 		{
 			method: "GET",
 			next: { revalidate: 300 },

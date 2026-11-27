@@ -30,13 +30,13 @@ export function GalleryImage({
 		<Dialog.Root>
 			<Dialog.Trigger
 				aria-label={openLabel}
-				className="group relative block aspect-[5/8] w-full cursor-zoom-in overflow-hidden rounded-xl bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+				className="photo-frame group relative block aspect-[5/8] w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
 			>
 				<Image
 					src={src}
 					alt=""
 					fill
-					sizes="(min-width: 84rem) 14rem, (min-width: 80rem) 17vw, (min-width: 64rem) 24vw, (min-width: 48rem) 30vw, (min-width: 320px) 44vw, calc(100vw - 2.5rem)"
+					sizes="(min-width: 84rem) 14rem, (min-width: 73rem) 18vw, (min-width: 64rem) 24vw, (min-width: 38rem) 30vw, (min-width: 320px) 44vw, calc(100vw - 2.5rem)"
 					className="object-contain"
 					onLoad={(event) => readAspectRatio(event.currentTarget)}
 				/>

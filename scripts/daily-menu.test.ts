@@ -16,10 +16,10 @@ test("fetches the published daily lineup in the requested language", async () =>
 
 	expect(await getDailyMenu("uk")).toEqual(menu);
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/daily-menu",
+		"https://admin.shishatown.sk/api/v1/daily-menu",
 		{
 			method: "GET",
-			next: { revalidate: 60 },
+			cache: "no-store",
 			headers: { Accept: "application/json", "Accept-Language": "uk" },
 		},
 	);

@@ -5,6 +5,7 @@ import type {
 import { unstable_rethrow } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { CatalogStatus } from "@/components/catalog-status";
 import { GalleryImage } from "@/components/gallery-image";
 import { MenuNav } from "@/components/menu-nav";
 import { getGallery } from "@/lib/gallery";
@@ -16,7 +17,12 @@ type Props = {
 };
 
 export async function generateMetadata({ params }: Props) {
-	return getPageMetadata("/gallery", (await params).locale);
+	const { locale } = await params;
+	const t = await getTranslations({ locale, namespace: "Landing.gallery" });
+	return {
+		...getPageMetadata("/gallery", locale),
+		title: `${t("title")} | Shisha Town Bratislava`,
+	};
 }
 
 export default async function GalleryPage({ params }: Props) {
@@ -27,10 +33,10 @@ export default async function GalleryPage({ params }: Props) {
 		getGallery(locale).catch((error: unknown) => {
 			unstable_rethrow(error);
 			console.error("Failed to load gallery", error);
-			return { shishas: [], systems: [] };
+			return null;
 		}),
 	]);
-	const { shishas, systems } = gallery;
+	const { shishas = [], systems = [] } = gallery ?? {};
 	const groups = [
 		{
 			id: "standard",
@@ -50,24 +56,18 @@ export default async function GalleryPage({ params }: Props) {
 		<section
 			id="gallery"
 			aria-labelledby="gallery-title"
-			className="site-container flex scroll-mt-(--header-height) flex-col gap-6 pt-8 md:pt-12"
+			className="site-container page-start grid scroll-mt-(--header-height) gap-6 md:gap-8"
 		>
-			<h1
-				id="gallery-title"
-				className="text-4xl font-semibold tracking-tight md:text-5xl"
-			>
+			<h1 id="gallery-title" className="page-title">
 				{t("title")}
 			</h1>
 			{groups.length === 0 ? (
-				<p className="text-muted-foreground">{t("empty")}</p>
+				<CatalogStatus
+					message={t(gallery === null ? "unavailable" : "empty")}
+					unavailable={gallery === null}
+				/>
 			) : (
-				<div
-					className={cn(
-						"grid min-w-0 items-start gap-6",
-						hasNavigation &&
-							"lg:grid-cols-[minmax(11rem,1fr)_minmax(0,3fr)] lg:gap-8",
-					)}
-				>
+				<div className="catalog-layout">
 					{hasNavigation && (
 						<MenuNav
 							ariaLabel={t("navigationLabel")}
@@ -75,7 +75,7 @@ export default async function GalleryPage({ params }: Props) {
 							sections={groups.map(({ id, title }) => ({ id, label: title }))}
 						/>
 					)}
-					<div className="flex min-w-0 flex-col gap-9 md:gap-12">
+					<div className="catalog-sections">
 						{groups.map((group) => (
 							<GalleryGroup
 								key={group.id}
@@ -110,21 +110,25 @@ function GalleryGroup({
 			aria-labelledby={`${id}-title`}
 			tabIndex={-1}
 			className={cn(
-				"grid items-start gap-3 md:gap-4",
+				"@container grid min-w-0 items-start gap-3 md:gap-4",
 				hasNavigation
-					? "scroll-mt-[calc(var(--header-height)+3.5rem)] lg:scroll-mt-[calc(var(--header-height)+1rem)]"
+					? "catalog-anchor"
 					: "scroll-mt-[calc(var(--header-height)+1rem)]",
 			)}
 		>
-			<h2
-				id={`${id}-title`}
-				className="text-xl font-semibold tracking-tight text-balance wrap-anywhere md:text-2xl"
-			>
-				{title}
-			</h2>
+			<header className="space-y-2">
+				<h2 id={`${id}-title`} className="section-title">
+					{title}
+				</h2>
+				{id === "hms" && (
+					<p className="max-w-[65ch] text-muted-foreground">
+						{t("systemsDescription")}
+					</p>
+				)}
+			</header>
 			<ul
 				role="list"
-				className="grid items-start gap-x-4 gap-y-6 min-[320px]:grid-cols-2 md:grid-cols-3 lg:gap-x-6 xl:grid-cols-4"
+				className="grid items-start gap-x-4 gap-y-6 min-[320px]:grid-cols-2 @min-[34rem]:grid-cols-3 @min-[48rem]:grid-cols-4"
 			>
 				{items.map(({ id, name, image_url, description }) => (
 					<li key={id} className="min-w-0 space-y-2">

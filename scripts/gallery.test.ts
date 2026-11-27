@@ -11,7 +11,7 @@ test("fetches both gallery groups with the locale header and retains image URLs"
 			id: 1,
 			name: "Avion",
 			type: "exclusive",
-			image_url: "https://shishatown-admin.carma.dev/storage/shishas/avion.jpg",
+			image_url: "https://admin.shishatown.sk/storage/shishas/avion.jpg",
 			description: null,
 		},
 	];
@@ -29,11 +29,11 @@ test("fetches both gallery groups with the locale header and retains image URLs"
 		headers: { Accept: "application/json", "Accept-Language": "uk" },
 	};
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/shishas",
+		"https://admin.shishatown.sk/api/v1/shishas",
 		options,
 	);
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/heat-management-systems",
+		"https://admin.shishatown.sk/api/v1/heat-management-systems",
 		options,
 	);
 });

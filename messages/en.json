@@ -32,7 +32,8 @@
 		"navigationLabel": "Menu categories",
 		"pageTitle": "Menu",
 		"pageSubtitle": "Pick your shisha, a bite and a proper drink.",
-		"empty": "The menu is currently unavailable."
+		"empty": "The menu is empty for now.",
+		"unavailable": "We couldn’t load the menu."
 	},
 	"Landing": {
 		"nav": {
@@ -67,9 +68,11 @@
 			"standard": "Standard hookahs",
 			"exclusive": "Exclusive hookahs",
 			"systems": "Heat management systems",
+			"systemsDescription": "Standard hookahs come with a Kaloud. With an exclusive hookah, you can choose from the heat management systems below.",
 			"openImage": "Enlarge photo of {name}",
 			"closeImage": "Close photo",
-			"empty": "The gallery is currently unavailable."
+			"empty": "The gallery is empty for now.",
+			"unavailable": "We couldn’t load the gallery."
 		},
 		"footer": {
 			"contactTitle": "Contact",

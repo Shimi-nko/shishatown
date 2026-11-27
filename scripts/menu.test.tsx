@@ -24,7 +24,7 @@ test.each([
 
 	expect(await getMenu(locale)).toEqual(menu);
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/menu",
+		"https://admin.shishatown.sk/api/v1/menu",
 		{
 			method: "GET",
 			next: { revalidate: 300 },

@@ -3,6 +3,7 @@
 import type { MenuCategoryResource } from "@client/client.schemas";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import { SiteNavLink } from "@/components/site-nav-controls";
 import { Button } from "@/components/ui/button";
 import {
 	Sheet,
@@ -65,14 +66,14 @@ export function MobileNav({
 				</div>
 				<nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-4 py-1">
 					{links.map(({ href, label }) => (
-						<Link
+						<SiteNavLink
 							key={href}
 							href={href}
 							onClick={close}
-							className="rounded-md px-3 py-3 text-lg font-medium hover:bg-muted"
+							className="site-nav-item rounded-md px-3 py-3 text-lg font-medium hover:bg-muted"
 						>
 							{label}
-						</Link>
+						</SiteNavLink>
 					))}
 					{categories.length > 0 && (
 						<details className="group">

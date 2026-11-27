@@ -1,3 +1,19 @@
+## TODO: Restore Cenník when prices are current
+
+Keep the public price list hidden until the venue confirms that the prices in
+the admin API are current.
+
+- Remove `priceListEnabled` and delete `src/lib/price-list.ts`. Remove its guards
+  from the menu page and legacy category handler. Keep their locale validation,
+  category redirects, and API error handling.
+- Restore Cenník in desktop and mobile navigation in `src/components/site-header.tsx`.
+  Restore the API-backed shisha prices and menu links on the homepage and include
+  `/menu` in `app/sitemap.ts` for every supported locale.
+- Keep the permanent `/cennik` to `/menu` redirect in `next.config.ts` and remove
+  its dependency on the temporary switch. Verify the old links, including
+  `/cennik?cont=3`, and check the menu, navigation, prices, and sitemap in all
+  five languages.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

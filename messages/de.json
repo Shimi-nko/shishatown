@@ -32,7 +32,8 @@
 		"navigationLabel": "Kategorien der Speisekarte",
 		"pageTitle": "Preisliste",
 		"pageSubtitle": "Wähle deine Shisha, einen Snack und ein gutes Getränk.",
-		"empty": "Die Speisekarte ist derzeit nicht verfügbar."
+		"empty": "Die Preisliste enthält noch keine Einträge.",
+		"unavailable": "Die Preisliste konnte nicht geladen werden."
 	},
 	"Landing": {
 		"nav": {
@@ -67,9 +68,11 @@
 			"standard": "Standard-Shishas",
 			"exclusive": "Exklusive Shishas",
 			"systems": "Hitzemanagementsysteme",
+			"systemsDescription": "Zu einer Standard-Shisha bekommst du einen Kaloud. Bei einer exklusiven Shisha kannst du aus den folgenden Hitzemanagementsystemen wählen.",
 			"openImage": "Foto von {name} vergrößern",
 			"closeImage": "Foto schließen",
-			"empty": "Die Galerie ist derzeit nicht verfügbar."
+			"empty": "Die Galerie ist noch leer.",
+			"unavailable": "Die Galerie konnte nicht geladen werden."
 		},
 		"footer": {
 			"contactTitle": "Kontakt",

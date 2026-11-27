@@ -63,9 +63,9 @@ export async function SiteFooter() {
 	return (
 		<footer
 			id="contact"
-			className="mt-12 scroll-mt-(--header-height) border-t border-border bg-muted md:mt-16 in-[body:has(#home-hero)]:mt-8 in-[body:has(#home-hero)]:border-transparent in-[body:has(#home-hero)]:bg-background md:in-[body:has(#home-hero)]:mt-10"
+			className="site-section-gap scroll-mt-(--header-height) bg-background"
 		>
-			<div className="site-container flex flex-col gap-8 py-8 md:gap-10 md:py-10">
+			<div className="site-container grid gap-8 pb-8 md:gap-10 md:pb-10">
 				<div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
 					<Link
 						href="/"
@@ -75,14 +75,14 @@ export async function SiteFooter() {
 					</Link>
 					<div className="flex flex-col gap-3">
 						<h2 className="text-base font-semibold">{t("contactTitle")}</h2>
-						<ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+						<ul className="flex flex-col text-sm text-muted-foreground md:gap-2">
 							<li>
 								<a
 									href={placeUrl}
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label={`${t("address")} · Google Maps`}
-									className="flex items-start gap-2 underline decoration-current/40 underline-offset-4 hover:decoration-current"
+									className="text-action flex min-h-11 items-center gap-2 md:min-h-0 md:items-start"
 								>
 									<MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
 									<span>{t("address")}</span>
@@ -91,7 +91,7 @@ export async function SiteFooter() {
 							<li>
 								<a
 									href="tel:+421948455534"
-									className="flex items-center gap-2 hover:underline"
+									className="flex min-h-11 items-center gap-2 hover:underline md:min-h-0"
 								>
 									<Phone className="size-4 shrink-0" aria-hidden />
 									<span>{t("phone")}</span>
@@ -100,7 +100,7 @@ export async function SiteFooter() {
 							<li>
 								<a
 									href="mailto:info@shishatown.sk"
-									className="flex items-center gap-2 hover:underline"
+									className="flex min-h-11 items-center gap-2 hover:underline md:min-h-0"
 								>
 									<Mail className="size-4 shrink-0" aria-hidden />
 									<span>{t("email")}</span>
@@ -113,7 +113,7 @@ export async function SiteFooter() {
 						<OpeningHours className="flex flex-col gap-2 text-sm text-muted-foreground tabular-nums" />
 					</div>
 				</div>
-				<div className="flex flex-col gap-4 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between in-[body:has(#home-hero)]:border-transparent">
+				<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 					<span className="text-sm text-muted-foreground">{t("rights")}</span>
 					{socials.length > 0 && (
 						<div className="flex flex-wrap items-center gap-3">

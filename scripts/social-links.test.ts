@@ -18,7 +18,7 @@ test("fetches social profiles for the selected locale in admin order", async () 
 
 	expect(await getSocialLinks("uk")).toEqual(profiles);
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/socials",
+		"https://admin.shishatown.sk/api/v1/socials",
 		{
 			method: "GET",
 			next: { revalidate: 300 },

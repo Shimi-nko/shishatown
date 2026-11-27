@@ -29,11 +29,17 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Production build on Hetzner
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Build the production image.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+docker build -t shishatown .
+```
+
+The Dockerfile sets `NEXT_PUBLIC_SITE_URL` to `https://www.shishatown.sk` at build
+time. This enables indexing and adds the sitemap to `robots.txt`. For a staging
+image, pass its URL with `--build-arg NEXT_PUBLIC_SITE_URL=...` to block indexing.
 
 ## API client
 

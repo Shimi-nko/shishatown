@@ -1,1288 +1,1049 @@
 {
-    "openapi": "3.1.0",
-    "info": {
-        "title": "Shishatown API",
-        "version": "0.0.1",
-        "description": "Verejn\u00e9 API na \u010d\u00edtanie pre web Shishatown: vodn\u00e9 fajky, dne\u0161n\u00e1 denn\u00e1 ponuka s pr\u00edchu\u0165ami, jed\u00e1lny l\u00edstok, heat management syst\u00e9my a t\u00edm. Bez autentifik\u00e1cie, limit 60 po\u017eiadaviek za min\u00fatu na IP."
-    },
-    "servers": [
-        {
-            "url": "https://shishatown-admin.carma.dev/api/v1"
-        }
-    ],
-    "security": [
-        {
-            "http": []
-        }
-    ],
-    "paths": {
-        "/daily-menu": {
-            "get": {
-                "operationId": "dailyMenu.today",
-                "description": "A day's menu goes live at its publish time (15:00 unless set otherwise), in the\napp timezone (Europe/Bratislava). Before that, yesterday's published menu is\nserved; from then on, today's. 404 when the menu due is not published.\nFlavours are alphabetical in the language served.",
-                "summary": "Get the current daily menu",
-                "tags": [
-                    "Denn\u00e9 ponuky",
-                    "DailyMenu"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "`DailyMenuResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "$ref": "#/components/schemas/DailyMenuResource"
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    }
-                },
-                "security": []
-            }
-        },
-        "/heat-management-systems": {
-            "get": {
-                "operationId": "heatManagementSystem.index",
-                "description": "Alphabetical.",
-                "summary": "List heat management systems",
-                "tags": [
-                    "Heat management syst\u00e9my",
-                    "HeatManagementSystem"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Array of `HeatManagementSystemResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/components/schemas/HeatManagementSystemResource"
-                                            }
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": []
-            }
-        },
-        "/menu": {
-            "get": {
-                "operationId": "menu.index",
-                "description": "Top-level categories with their subcategories, each carrying only active\nitems. Categories and items are ordered by `sort_order`, then by name in the\nlanguage served.",
-                "summary": "Get the menu as a tree",
-                "tags": [
-                    "Jed\u00e1lny l\u00edstok",
-                    "Menu"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Array of `MenuCategoryResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/components/schemas/MenuCategoryResource"
-                                            }
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": []
-            }
-        },
-        "/menu-items": {
-            "get": {
-                "operationId": "menuItem.index",
-                "description": "Flat list with the category path on each item, ordered by `sort_order`, then by\nname in the language served.",
-                "summary": "List active menu items",
-                "tags": [
-                    "Jed\u00e1lny l\u00edstok",
-                    "MenuItem"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Array of `MenuItemResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/components/schemas/MenuItemResource"
-                                            }
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": []
-            }
-        },
-        "/opening-hours": {
-            "get": {
-                "operationId": "openingHour.index",
-                "description": "One entry per day that has hours set, Monday first. Days without an entry are\nunknown, not closed; a closed day has `is_closed` true.",
-                "summary": "List opening hours",
-                "tags": [
-                    "Otv\u00e1racie hodiny",
-                    "OpeningHour"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Array of `OpeningHourResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/components/schemas/OpeningHourResource"
-                                            }
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": []
-            }
-        },
-        "/auth/register": {
-            "post": {
-                "operationId": "auth.register",
-                "description": "Creates an active account with the Z\u00e1kazn\u00edk role, which never opens the admin\npanel, and logs it in. Limited to five attempts a minute.",
-                "summary": "Register a customer",
-                "tags": [
-                    "Prihl\u00e1senie",
-                    "Auth"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "name": {
-                                        "type": "string",
-                                        "maxLength": 255
-                                    },
-                                    "email": {
-                                        "type": "string",
-                                        "format": "email",
-                                        "description": "The unique index counts removed accounts too, so their address stays taken.",
-                                        "maxLength": 255
-                                    },
-                                    "password": {
-                                        "type": "string"
-                                    },
-                                    "device_name": {
-                                        "type": "string",
-                                        "description": "Names the token, e.g. the browser or device; shown nowhere yet.",
-                                        "maxLength": 255
-                                    },
-                                    "password_confirmation": {
-                                        "type": "string"
-                                    }
-                                },
-                                "required": [
-                                    "name",
-                                    "email",
-                                    "password",
-                                    "password_confirmation"
-                                ]
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "integer",
-                                    "const": 201
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    }
-                },
-                "security": []
-            }
-        },
-        "/auth/login": {
-            "post": {
-                "operationId": "auth.login",
-                "description": "Exchanges an email and password for an API token. Any active account may log\nin, customers and staff alike; `user.roles` tells them apart. A wrong password\nand a deactivated account get the same 422. Limited to five attempts a minute.",
-                "summary": "Log in",
-                "tags": [
-                    "Prihl\u00e1senie",
-                    "Auth"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "email": {
-                                        "type": "string",
-                                        "format": "email"
-                                    },
-                                    "password": {
-                                        "type": "string"
-                                    },
-                                    "device_name": {
-                                        "type": "string",
-                                        "description": "Names the token, e.g. the browser or device; shown nowhere yet.",
-                                        "maxLength": 255
-                                    }
-                                },
-                                "required": [
-                                    "email",
-                                    "password"
-                                ]
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "token": {
-                                            "type": "string"
-                                        },
-                                        "token_type": {
-                                            "type": "string",
-                                            "const": "Bearer"
-                                        },
-                                        "expires_at": {
-                                            "type": [
-                                                "string",
-                                                "null"
-                                            ]
-                                        },
-                                        "user": {
-                                            "$ref": "#/components/schemas/UserResource"
-                                        }
-                                    },
-                                    "required": [
-                                        "token",
-                                        "token_type",
-                                        "expires_at",
-                                        "user"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    }
-                },
-                "security": []
-            }
-        },
-        "/auth/logout": {
-            "post": {
-                "operationId": "auth.logout",
-                "description": "Revokes the token the request was made with; other devices stay logged in.",
-                "summary": "Log out",
-                "tags": [
-                    "Prihl\u00e1senie",
-                    "Auth"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "204": {
-                        "description": "No content"
-                    },
-                    "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
-                    }
-                }
-            }
-        },
-        "/me": {
-            "get": {
-                "operationId": "auth.me",
-                "summary": "Get the logged-in user",
-                "tags": [
-                    "Prihl\u00e1senie",
-                    "Auth"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "`UserResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "$ref": "#/components/schemas/UserResource"
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
-                    }
-                }
-            }
-        },
-        "/socials": {
-            "get": {
-                "operationId": "socialLink.index",
-                "description": "The active ones, in the order set in the admin.",
-                "summary": "List social network profiles",
-                "tags": [
-                    "Soci\u00e1lne siete",
-                    "SocialLink"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Array of `SocialLinkResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/components/schemas/SocialLinkResource"
-                                            }
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": []
-            }
-        },
-        "/team": {
-            "get": {
-                "operationId": "teamMember.index",
-                "description": "Ordered by `sort_order`, then name.",
-                "summary": "List team members",
-                "tags": [
-                    "T\u00edm",
-                    "TeamMember"
-                ],
-                "parameters": [
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Array of `TeamMemberResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/components/schemas/TeamMemberResource"
-                                            }
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": []
-            }
-        },
-        "/shishas": {
-            "get": {
-                "operationId": "shisha.index",
-                "description": "Alphabetical. Optionally filtered by type.",
-                "summary": "List shishas",
-                "tags": [
-                    "Vodn\u00e9 fajky",
-                    "Shisha"
-                ],
-                "parameters": [
-                    {
-                        "name": "type",
-                        "in": "query",
-                        "description": "Return only shishas of this type.",
-                        "schema": {
-                            "$ref": "#/components/schemas/ShishaType"
-                        }
-                    },
-                    {
-                        "name": "lang",
-                        "in": "query",
-                        "description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
-                        "schema": {
-                            "type": "string",
-                            "enum": [
-                                "sk",
-                                "cs",
-                                "en",
-                                "de",
-                                "ru",
-                                "uk"
-                            ]
-                        }
-                    },
-                    {
-                        "name": "Accept-Language",
-                        "in": "header",
-                        "description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Array of `ShishaResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/components/schemas/ShishaResource"
-                                            }
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    }
-                },
-                "security": []
-            }
-        }
-    },
-    "components": {
-        "securitySchemes": {
-            "http": {
-                "type": "http",
-                "scheme": "bearer"
-            }
-        },
-        "schemas": {
-            "DailyMenuBackgroundResource": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "type": {
-                        "type": "string",
-                        "description": "Either `image` or `video`."
-                    },
-                    "url": {
-                        "type": "string",
-                        "description": "Absolute URL of the image or video file."
-                    },
-                    "preview_url": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "Absolute URL of a still image: the image itself, or a video's poster; null for a video without one."
-                    }
-                },
-                "required": [
-                    "id",
-                    "type",
-                    "url",
-                    "preview_url"
-                ],
-                "title": "DailyMenuBackgroundResource"
-            },
-            "DailyMenuResource": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "date": {
-                        "type": "string",
-                        "description": "ISO date, `YYYY-MM-DD`."
-                    },
-                    "publish_time": {
-                        "type": "string",
-                        "description": "When the menu goes live on its date, `HH:MM`, Europe/Bratislava."
-                    },
-                    "title": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "In the language served, falling back to Slovak; null when there is no title."
-                    },
-                    "description": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "In the language served, falling back to Slovak; null when there is no description."
-                    },
-                    "background": {
-                        "anyOf": [
-                            {
-                                "description": "The story background; null when none is picked.",
-                                "$ref": "#/components/schemas/DailyMenuBackgroundResource"
-                            },
-                            {
-                                "type": "null"
-                            }
-                        ]
-                    },
-                    "flavours": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/FlavourResource"
-                        }
-                    }
-                },
-                "required": [
-                    "id",
-                    "date",
-                    "publish_time",
-                    "title",
-                    "description",
-                    "background",
-                    "flavours"
-                ],
-                "title": "DailyMenuResource"
-            },
-            "FlavourResource": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "name": {
-                        "type": "string",
-                        "description": "In the language served; the Slovak text when that translation is missing."
-                    },
-                    "marketing_name": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "How the bar presents the flavour, emoji included, in the language served,\nfalling back to Slovak; null when it has none, then show the name."
-                    }
-                },
-                "required": [
-                    "id",
-                    "name",
-                    "marketing_name"
-                ],
-                "title": "FlavourResource"
-            },
-            "HeatManagementSystemResource": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "image_url": {
-                        "type": "null",
-                        "description": "Absolute URL of the image, or null when none was uploaded."
-                    },
-                    "description": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "In the language served, falling back to Slovak; null when there is no description."
-                    }
-                },
-                "required": [
-                    "id",
-                    "name",
-                    "image_url",
-                    "description"
-                ],
-                "title": "HeatManagementSystemResource"
-            },
-            "MenuCategoryResource": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "name": {
-                        "type": "string",
-                        "description": "In the language served; the Slovak text when that translation is missing."
-                    },
-                    "sort_order": {
-                        "type": "integer"
-                    },
-                    "items": {
-                        "type": "array",
-                        "description": "Active items directly in this category, ordered by `sort_order`.",
-                        "items": {
-                            "$ref": "#/components/schemas/MenuItemResource"
-                        }
-                    },
-                    "children": {
-                        "type": "array",
-                        "description": "Subcategories (one level only), each with their own items. Absent on subcategories.",
-                        "items": {
-                            "$ref": "#/components/schemas/MenuCategoryResource"
-                        }
-                    }
-                },
-                "required": [
-                    "id",
-                    "name",
-                    "sort_order"
-                ],
-                "title": "MenuCategoryResource"
-            },
-            "MenuItemResource": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "name": {
-                        "type": "string",
-                        "description": "In the language served; the Slovak text when that translation is missing."
-                    },
-                    "size": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "Size or volume, e.g. `0,5 l` or `170 g`, in the language served (falling back\nto Slovak); null when the item has none."
-                    },
-                    "price": {
-                        "type": "string",
-                        "description": "Price in EUR as a decimal string with two places, e.g. `2.50`."
-                    },
-                    "sort_order": {
-                        "type": "integer"
-                    },
-                    "category": {
-                        "type": "string",
-                        "description": "The item's own category, e.g. `Shoty`, in the language served (falling back to\nSlovak). Present on the flat list only."
-                    },
-                    "parent_category": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "The category above it, e.g. `Alkohol`, in the language served (falling back to\nSlovak); null when the item sits in a top-level category. Present on the flat\nlist only."
-                    }
-                },
-                "required": [
-                    "id",
-                    "name",
-                    "size",
-                    "price",
-                    "sort_order"
-                ],
-                "title": "MenuItemResource"
-            },
-            "OpeningHourResource": {
-                "type": "object",
-                "properties": {
-                    "day": {
-                        "type": "integer",
-                        "description": "Day of the week, ISO-8601: 1 = Monday \u2026 7 = Sunday."
-                    },
-                    "is_closed": {
-                        "type": "boolean"
-                    },
-                    "opens_at": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "Opening time, `HH:MM`, Europe/Bratislava; null on a closed day."
-                    },
-                    "closes_at": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "Closing time, `HH:MM`; earlier than `opens_at` means after midnight. Null on a closed day."
-                    }
-                },
-                "required": [
-                    "day",
-                    "is_closed",
-                    "opens_at",
-                    "closes_at"
-                ],
-                "title": "OpeningHourResource"
-            },
-            "ShishaResource": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "type": {
-                        "type": "string",
-                        "description": "Either `standard` or `exclusive`."
-                    },
-                    "image_url": {
-                        "type": "null",
-                        "description": "Absolute URL of the image, or null when none was uploaded."
-                    },
-                    "description": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "In the language served, falling back to Slovak; null when there is no description."
-                    }
-                },
-                "required": [
-                    "id",
-                    "name",
-                    "type",
-                    "image_url",
-                    "description"
-                ],
-                "title": "ShishaResource"
-            },
-            "ShishaType": {
-                "type": "string",
-                "enum": [
-                    "standard",
-                    "exclusive"
-                ],
-                "title": "ShishaType"
-            },
-            "SocialLinkResource": {
-                "type": "object",
-                "properties": {
-                    "platform": {
-                        "type": "string",
-                        "description": "One of `facebook`, `instagram`, `tiktok`, `youtube`."
-                    },
-                    "url": {
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "platform",
-                    "url"
-                ],
-                "title": "SocialLinkResource"
-            },
-            "TeamMemberResource": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "position": {
-                        "type": "string",
-                        "description": "In the language served; the Slovak text when that translation is missing."
-                    },
-                    "image_url": {
-                        "type": "null",
-                        "description": "Absolute URL of the photo, or null when none was uploaded."
-                    },
-                    "description": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "In the language served, falling back to Slovak; null when there is no description."
-                    },
-                    "sort_order": {
-                        "type": "integer"
-                    }
-                },
-                "required": [
-                    "id",
-                    "name",
-                    "position",
-                    "image_url",
-                    "description",
-                    "sort_order"
-                ],
-                "title": "TeamMemberResource"
-            },
-            "UserResource": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "email": {
-                        "type": "string"
-                    },
-                    "roles": {
-                        "type": "array",
-                        "description": "Role names, e.g. `Z\u00e1kazn\u00edk` for a customer, `Administr\u00e1tor` for staff.",
-                        "items": {
-                            "type": "string"
-                        }
-                    },
-                    "created_at": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "ISO 8601 date and time the account was created."
-                    }
-                },
-                "required": [
-                    "id",
-                    "name",
-                    "email",
-                    "roles",
-                    "created_at"
-                ],
-                "title": "UserResource"
-            }
-        },
-        "responses": {
-            "ModelNotFoundException": {
-                "description": "Not found",
-                "content": {
-                    "application/json": {
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "message": {
-                                    "type": "string",
-                                    "description": "Error overview."
-                                }
-                            },
-                            "required": [
-                                "message"
-                            ]
-                        }
-                    }
-                }
-            },
-            "ValidationException": {
-                "description": "Validation error",
-                "content": {
-                    "application/json": {
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "message": {
-                                    "type": "string",
-                                    "description": "Errors overview."
-                                },
-                                "errors": {
-                                    "type": "object",
-                                    "description": "A detailed description of each field that failed validation.",
-                                    "additionalProperties": {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string"
-                                        }
-                                    }
-                                }
-                            },
-                            "required": [
-                                "message",
-                                "errors"
-                            ]
-                        }
-                    }
-                }
-            },
-            "AuthenticationException": {
-                "description": "Unauthenticated",
-                "content": {
-                    "application/json": {
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "message": {
-                                    "type": "string",
-                                    "description": "Error overview."
-                                }
-                            },
-                            "required": [
-                                "message"
-                            ]
-                        }
-                    }
-                }
-            }
-        }
-    }
+	"openapi": "3.1.0",
+	"info": {
+		"title": "Shishatown API",
+		"version": "0.0.1",
+		"description": "Verejn\u00e9 API na \u010d\u00edtanie pre web Shishatown: vodn\u00e9 fajky, dne\u0161n\u00e1 denn\u00e1 ponuka s pr\u00edchu\u0165ami, jed\u00e1lny l\u00edstok, heat management syst\u00e9my a t\u00edm. Bez autentifik\u00e1cie, limit 60 po\u017eiadaviek za min\u00fatu na IP."
+	},
+	"servers": [
+		{
+			"url": "https://admin.shishatown.sk/api/v1"
+		}
+	],
+	"security": [
+		{
+			"http": []
+		}
+	],
+	"paths": {
+		"/daily-menu": {
+			"get": {
+				"operationId": "dailyMenu.today",
+				"description": "A day's menu goes live at its publish time (15:00 unless set otherwise), in the\napp timezone (Europe/Bratislava). Before that, yesterday's published menu is\nserved; from then on, today's. 404 when the menu due is not published.\nFlavours are alphabetical in the language served.",
+				"summary": "Get the current daily menu",
+				"tags": ["Denn\u00e9 ponuky", "DailyMenu"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "`DailyMenuResource`",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"$ref": "#/components/schemas/DailyMenuResource"
+										}
+									},
+									"required": ["data"]
+								}
+							}
+						}
+					},
+					"404": {
+						"$ref": "#/components/responses/ModelNotFoundException"
+					}
+				},
+				"security": []
+			}
+		},
+		"/heat-management-systems": {
+			"get": {
+				"operationId": "heatManagementSystem.index",
+				"description": "Alphabetical.",
+				"summary": "List heat management systems",
+				"tags": ["Heat management syst\u00e9my", "HeatManagementSystem"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Array of `HeatManagementSystemResource`",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/HeatManagementSystemResource"
+											}
+										}
+									},
+									"required": ["data"]
+								}
+							}
+						}
+					}
+				},
+				"security": []
+			}
+		},
+		"/menu": {
+			"get": {
+				"operationId": "menu.index",
+				"description": "Top-level categories with their subcategories, each carrying only active\nitems. Categories and items are ordered by `sort_order`, then by name in the\nlanguage served.",
+				"summary": "Get the menu as a tree",
+				"tags": ["Jed\u00e1lny l\u00edstok", "Menu"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Array of `MenuCategoryResource`",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/MenuCategoryResource"
+											}
+										}
+									},
+									"required": ["data"]
+								}
+							}
+						}
+					}
+				},
+				"security": []
+			}
+		},
+		"/menu-items": {
+			"get": {
+				"operationId": "menuItem.index",
+				"description": "Flat list with the category path on each item, ordered by `sort_order`, then by\nname in the language served.",
+				"summary": "List active menu items",
+				"tags": ["Jed\u00e1lny l\u00edstok", "MenuItem"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Array of `MenuItemResource`",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/MenuItemResource"
+											}
+										}
+									},
+									"required": ["data"]
+								}
+							}
+						}
+					}
+				},
+				"security": []
+			}
+		},
+		"/opening-hours": {
+			"get": {
+				"operationId": "openingHour.index",
+				"description": "One entry per day that has hours set, Monday first. Days without an entry are\nunknown, not closed; a closed day has `is_closed` true.",
+				"summary": "List opening hours",
+				"tags": ["Otv\u00e1racie hodiny", "OpeningHour"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Array of `OpeningHourResource`",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/OpeningHourResource"
+											}
+										}
+									},
+									"required": ["data"]
+								}
+							}
+						}
+					}
+				},
+				"security": []
+			}
+		},
+		"/auth/register": {
+			"post": {
+				"operationId": "auth.register",
+				"description": "Creates an active account with the Z\u00e1kazn\u00edk role, which never opens the admin\npanel, and logs it in. Limited to five attempts a minute.",
+				"summary": "Register a customer",
+				"tags": ["Prihl\u00e1senie", "Auth"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string",
+										"maxLength": 255
+									},
+									"email": {
+										"type": "string",
+										"format": "email",
+										"description": "The unique index counts removed accounts too, so their address stays taken.",
+										"maxLength": 255
+									},
+									"password": {
+										"type": "string"
+									},
+									"device_name": {
+										"type": "string",
+										"description": "Names the token, e.g. the browser or device; shown nowhere yet.",
+										"maxLength": 255
+									},
+									"password_confirmation": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"name",
+									"email",
+									"password",
+									"password_confirmation"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "integer",
+									"const": 201
+								}
+							}
+						}
+					},
+					"422": {
+						"$ref": "#/components/responses/ValidationException"
+					}
+				},
+				"security": []
+			}
+		},
+		"/auth/login": {
+			"post": {
+				"operationId": "auth.login",
+				"description": "Exchanges an email and password for an API token. Any active account may log\nin, customers and staff alike; `user.roles` tells them apart. A wrong password\nand a deactivated account get the same 422. Limited to five attempts a minute.",
+				"summary": "Log in",
+				"tags": ["Prihl\u00e1senie", "Auth"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"email": {
+										"type": "string",
+										"format": "email"
+									},
+									"password": {
+										"type": "string"
+									},
+									"device_name": {
+										"type": "string",
+										"description": "Names the token, e.g. the browser or device; shown nowhere yet.",
+										"maxLength": 255
+									}
+								},
+								"required": ["email", "password"]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"token": {
+											"type": "string"
+										},
+										"token_type": {
+											"type": "string",
+											"const": "Bearer"
+										},
+										"expires_at": {
+											"type": ["string", "null"]
+										},
+										"user": {
+											"$ref": "#/components/schemas/UserResource"
+										}
+									},
+									"required": ["token", "token_type", "expires_at", "user"]
+								}
+							}
+						}
+					},
+					"422": {
+						"$ref": "#/components/responses/ValidationException"
+					}
+				},
+				"security": []
+			}
+		},
+		"/auth/logout": {
+			"post": {
+				"operationId": "auth.logout",
+				"description": "Revokes the token the request was made with; other devices stay logged in.",
+				"summary": "Log out",
+				"tags": ["Prihl\u00e1senie", "Auth"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No content"
+					},
+					"401": {
+						"$ref": "#/components/responses/AuthenticationException"
+					}
+				}
+			}
+		},
+		"/me": {
+			"get": {
+				"operationId": "auth.me",
+				"summary": "Get the logged-in user",
+				"tags": ["Prihl\u00e1senie", "Auth"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "`UserResource`",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"$ref": "#/components/schemas/UserResource"
+										}
+									},
+									"required": ["data"]
+								}
+							}
+						}
+					},
+					"401": {
+						"$ref": "#/components/responses/AuthenticationException"
+					}
+				}
+			}
+		},
+		"/socials": {
+			"get": {
+				"operationId": "socialLink.index",
+				"description": "The active ones, in the order set in the admin.",
+				"summary": "List social network profiles",
+				"tags": ["Soci\u00e1lne siete", "SocialLink"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Array of `SocialLinkResource`",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/SocialLinkResource"
+											}
+										}
+									},
+									"required": ["data"]
+								}
+							}
+						}
+					}
+				},
+				"security": []
+			}
+		},
+		"/team": {
+			"get": {
+				"operationId": "teamMember.index",
+				"description": "Ordered by `sort_order`, then name.",
+				"summary": "List team members",
+				"tags": ["T\u00edm", "TeamMember"],
+				"parameters": [
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Array of `TeamMemberResource`",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/TeamMemberResource"
+											}
+										}
+									},
+									"required": ["data"]
+								}
+							}
+						}
+					}
+				},
+				"security": []
+			}
+		},
+		"/shishas": {
+			"get": {
+				"operationId": "shisha.index",
+				"description": "Alphabetical. Optionally filtered by type.",
+				"summary": "List shishas",
+				"tags": ["Vodn\u00e9 fajky", "Shisha"],
+				"parameters": [
+					{
+						"name": "type",
+						"in": "query",
+						"description": "Return only shishas of this type.",
+						"schema": {
+							"$ref": "#/components/schemas/ShishaType"
+						}
+					},
+					{
+						"name": "lang",
+						"in": "query",
+						"description": "Jazyk obsahu (ISO 639-1). M\u00e1 prednos\u0165 pred hlavi\u010dkou Accept-Language; bez oboch sa vr\u00e1ti sloven\u010dina. Ch\u00fdbaj\u00faci preklad nahrad\u00ed sloven\u010dina.",
+						"schema": {
+							"type": "string",
+							"enum": ["sk", "cs", "en", "de", "ru", "uk"]
+						}
+					},
+					{
+						"name": "Accept-Language",
+						"in": "header",
+						"description": "Jazyk prehliada\u010da, pou\u017eije sa, ke\u010f ch\u00fdba lang.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Array of `ShishaResource`",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/ShishaResource"
+											}
+										}
+									},
+									"required": ["data"]
+								}
+							}
+						}
+					},
+					"422": {
+						"$ref": "#/components/responses/ValidationException"
+					}
+				},
+				"security": []
+			}
+		}
+	},
+	"components": {
+		"securitySchemes": {
+			"http": {
+				"type": "http",
+				"scheme": "bearer"
+			}
+		},
+		"schemas": {
+			"DailyMenuBackgroundResource": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"type": {
+						"type": "string",
+						"description": "Either `image` or `video`."
+					},
+					"url": {
+						"type": "string",
+						"description": "Absolute URL of the image or video file."
+					},
+					"preview_url": {
+						"type": ["string", "null"],
+						"description": "Absolute URL of a still image: the image itself, or a video's poster; null for a video without one."
+					}
+				},
+				"required": ["id", "type", "url", "preview_url"],
+				"title": "DailyMenuBackgroundResource"
+			},
+			"DailyMenuResource": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"date": {
+						"type": "string",
+						"description": "ISO date, `YYYY-MM-DD`."
+					},
+					"publish_time": {
+						"type": "string",
+						"description": "When the menu goes live on its date, `HH:MM`, Europe/Bratislava."
+					},
+					"title": {
+						"type": ["string", "null"],
+						"description": "In the language served, falling back to Slovak; null when there is no title."
+					},
+					"description": {
+						"type": ["string", "null"],
+						"description": "In the language served, falling back to Slovak; null when there is no description."
+					},
+					"background": {
+						"anyOf": [
+							{
+								"description": "The story background; null when none is picked.",
+								"$ref": "#/components/schemas/DailyMenuBackgroundResource"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"flavours": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/FlavourResource"
+						}
+					}
+				},
+				"required": [
+					"id",
+					"date",
+					"publish_time",
+					"title",
+					"description",
+					"background",
+					"flavours"
+				],
+				"title": "DailyMenuResource"
+			},
+			"FlavourResource": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string",
+						"description": "In the language served; the Slovak text when that translation is missing."
+					},
+					"marketing_name": {
+						"type": ["string", "null"],
+						"description": "How the bar presents the flavour, emoji included, in the language served,\nfalling back to Slovak; null when it has none, then show the name."
+					}
+				},
+				"required": ["id", "name", "marketing_name"],
+				"title": "FlavourResource"
+			},
+			"HeatManagementSystemResource": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string"
+					},
+					"image_url": {
+						"type": "null",
+						"description": "Absolute URL of the image, or null when none was uploaded."
+					},
+					"description": {
+						"type": ["string", "null"],
+						"description": "In the language served, falling back to Slovak; null when there is no description."
+					}
+				},
+				"required": ["id", "name", "image_url", "description"],
+				"title": "HeatManagementSystemResource"
+			},
+			"MenuCategoryResource": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string",
+						"description": "In the language served; the Slovak text when that translation is missing."
+					},
+					"sort_order": {
+						"type": "integer"
+					},
+					"items": {
+						"type": "array",
+						"description": "Active items directly in this category, ordered by `sort_order`.",
+						"items": {
+							"$ref": "#/components/schemas/MenuItemResource"
+						}
+					},
+					"children": {
+						"type": "array",
+						"description": "Subcategories (one level only), each with their own items. Absent on subcategories.",
+						"items": {
+							"$ref": "#/components/schemas/MenuCategoryResource"
+						}
+					}
+				},
+				"required": ["id", "name", "sort_order"],
+				"title": "MenuCategoryResource"
+			},
+			"MenuItemResource": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string",
+						"description": "In the language served; the Slovak text when that translation is missing."
+					},
+					"size": {
+						"type": ["string", "null"],
+						"description": "Size or volume, e.g. `0,5 l` or `170 g`, in the language served (falling back\nto Slovak); null when the item has none."
+					},
+					"price": {
+						"type": "string",
+						"description": "Price in EUR as a decimal string with two places, e.g. `2.50`."
+					},
+					"sort_order": {
+						"type": "integer"
+					},
+					"category": {
+						"type": "string",
+						"description": "The item's own category, e.g. `Shoty`, in the language served (falling back to\nSlovak). Present on the flat list only."
+					},
+					"parent_category": {
+						"type": ["string", "null"],
+						"description": "The category above it, e.g. `Alkohol`, in the language served (falling back to\nSlovak); null when the item sits in a top-level category. Present on the flat\nlist only."
+					}
+				},
+				"required": ["id", "name", "size", "price", "sort_order"],
+				"title": "MenuItemResource"
+			},
+			"OpeningHourResource": {
+				"type": "object",
+				"properties": {
+					"day": {
+						"type": "integer",
+						"description": "Day of the week, ISO-8601: 1 = Monday \u2026 7 = Sunday."
+					},
+					"is_closed": {
+						"type": "boolean"
+					},
+					"opens_at": {
+						"type": ["string", "null"],
+						"description": "Opening time, `HH:MM`, Europe/Bratislava; null on a closed day."
+					},
+					"closes_at": {
+						"type": ["string", "null"],
+						"description": "Closing time, `HH:MM`; earlier than `opens_at` means after midnight. Null on a closed day."
+					}
+				},
+				"required": ["day", "is_closed", "opens_at", "closes_at"],
+				"title": "OpeningHourResource"
+			},
+			"ShishaResource": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string"
+					},
+					"type": {
+						"type": "string",
+						"description": "Either `standard` or `exclusive`."
+					},
+					"image_url": {
+						"type": "null",
+						"description": "Absolute URL of the image, or null when none was uploaded."
+					},
+					"description": {
+						"type": ["string", "null"],
+						"description": "In the language served, falling back to Slovak; null when there is no description."
+					}
+				},
+				"required": ["id", "name", "type", "image_url", "description"],
+				"title": "ShishaResource"
+			},
+			"ShishaType": {
+				"type": "string",
+				"enum": ["standard", "exclusive"],
+				"title": "ShishaType"
+			},
+			"SocialLinkResource": {
+				"type": "object",
+				"properties": {
+					"platform": {
+						"type": "string",
+						"description": "One of `facebook`, `instagram`, `tiktok`, `youtube`."
+					},
+					"url": {
+						"type": "string"
+					}
+				},
+				"required": ["platform", "url"],
+				"title": "SocialLinkResource"
+			},
+			"TeamMemberResource": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string"
+					},
+					"position": {
+						"type": "string",
+						"description": "In the language served; the Slovak text when that translation is missing."
+					},
+					"image_url": {
+						"type": "null",
+						"description": "Absolute URL of the photo, or null when none was uploaded."
+					},
+					"description": {
+						"type": ["string", "null"],
+						"description": "In the language served, falling back to Slovak; null when there is no description."
+					},
+					"sort_order": {
+						"type": "integer"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"position",
+					"image_url",
+					"description",
+					"sort_order"
+				],
+				"title": "TeamMemberResource"
+			},
+			"UserResource": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					},
+					"roles": {
+						"type": "array",
+						"description": "Role names, e.g. `Z\u00e1kazn\u00edk` for a customer, `Administr\u00e1tor` for staff.",
+						"items": {
+							"type": "string"
+						}
+					},
+					"created_at": {
+						"type": ["string", "null"],
+						"description": "ISO 8601 date and time the account was created."
+					}
+				},
+				"required": ["id", "name", "email", "roles", "created_at"],
+				"title": "UserResource"
+			}
+		},
+		"responses": {
+			"ModelNotFoundException": {
+				"description": "Not found",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"message": {
+									"type": "string",
+									"description": "Error overview."
+								}
+							},
+							"required": ["message"]
+						}
+					}
+				}
+			},
+			"ValidationException": {
+				"description": "Validation error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"message": {
+									"type": "string",
+									"description": "Errors overview."
+								},
+								"errors": {
+									"type": "object",
+									"description": "A detailed description of each field that failed validation.",
+									"additionalProperties": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									}
+								}
+							},
+							"required": ["message", "errors"]
+						}
+					}
+				}
+			},
+			"AuthenticationException": {
+				"description": "Unauthenticated",
+				"content": {
+					"application/json": {
+						"schema": {
+							"type": "object",
+							"properties": {
+								"message": {
+									"type": "string",
+									"description": "Error overview."
+								}
+							},
+							"required": ["message"]
+						}
+					}
+				}
+			}
+		}
+	}
 }

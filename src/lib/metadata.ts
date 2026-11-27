@@ -4,7 +4,11 @@ import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 export const siteUrl =
-	process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+	process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export const isIndexable =
+	process.env.NODE_ENV === "production" &&
+	siteUrl.replace(/\/$/, "") === "https://www.shishatown.sk";
 
 export function getLocalizedUrls(pathname: string): Record<string, string> {
 	const languages = Object.fromEntries(

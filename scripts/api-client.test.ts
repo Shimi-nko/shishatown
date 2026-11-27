@@ -17,7 +17,7 @@ test("fetches the daily menu in the requested language and preserves HTTP errors
 	const result = await dailyMenuToday({ lang: "en" });
 
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/daily-menu?lang=en",
+		"https://admin.shishatown.sk/api/v1/daily-menu?lang=en",
 		{ method: "GET" },
 	);
 	expect(result.status).toBe(404);
@@ -36,7 +36,7 @@ test("sends JSON bodies and forwards Headers without losing the content type", a
 	});
 
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/auth/login",
+		"https://admin.shishatown.sk/api/v1/auth/login",
 		{
 			method: "POST",
 			headers: { "Content-Type": "application/json", "accept-language": "en" },
@@ -57,7 +57,7 @@ test("forwards bearer authentication and accepts an empty logout response", asyn
 	});
 
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/auth/logout",
+		"https://admin.shishatown.sk/api/v1/auth/logout",
 		{ method: "POST", headers: { Authorization: "Bearer test-token" } },
 	);
 	expect(result.status).toBe(204);
@@ -78,7 +78,7 @@ test("preserves cache headers and accepts an empty conditional response", async 
 	const result = await menuIndex(undefined, { headers });
 
 	expect(fetch).toHaveBeenCalledWith(
-		"https://shishatown-admin.carma.dev/api/v1/menu",
+		"https://admin.shishatown.sk/api/v1/menu",
 		{ method: "GET", headers },
 	);
 	expect(result.status).toBe(304);
